@@ -1,0 +1,450 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import AuthGuard from '../components/AuthGuard.astro';
+import WeekSelector from '../components/WeekSelector.astro';
+import DayColumn from '../components/DayColumn.astro';
+import TaskItem from '../components/TaskItem.astro';
+---
+
+<AppLayout title="Board - WeekTick">
+  <AuthGuard />
+  <div class="max-w-[1800px] mx-auto space-y-4 pb-10">
+    <div class="flex items-center justify-between mb-2">
+      <h1 class="text-3xl font-bold text-[var(--text-primary)]">WeekTick Board <span class="text-[var(--accent)]">✓</span></h1>
+      <div id="dash-save-status" class="text-sm text-[var(--text-muted)] font-medium transition-opacity opacity-0">Saving...</div>
+    </div>
+    
+    <WeekSelector />
+
+    <!-- Top Half -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+      
+      <!-- Focus Block -->
+      <div class="xl:col-span-3 space-y-4 flex flex-col">
+        <!-- Start of week -->
+        <div class="bg-[var(--bg-secondary)] rounded p-4 border border-[var(--border)] text-center flex-1 flex flex-col justify-center">
+           <h3 class="font-bold text-[var(--text-primary)]">Start of the week 🚀</h3>
+           <p id="dash-week-range" class="text-sm mt-1 text-[var(--text-secondary)]"></p>
+        </div>
+        <!-- Focus -->
+        <div class="bg-[var(--bg-secondary)] rounded p-4 border border-[var(--border)] flex-1">
+          <h3 class="font-bold text-center mb-2">Weekly focus 🎯</h3>
+          <input id="dash-focus" type="text" class="w-full text-center bg-[var(--bg-card)] border border-[var(--border)] rounded px-2 py-1 text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]" placeholder="Your focus" />
+        </div>
+        <!-- Reward -->
+        <div class="bg-[var(--bg-secondary)] rounded p-4 border border-[var(--border)] flex-1">
+          <h3 class="font-bold text-center mb-2">Reward 🏆</h3>
+          <input id="dash-reward" type="text" class="w-full text-center bg-[var(--bg-card)] border border-[var(--border)] rounded px-2 py-1 text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]" placeholder="Reward yourself" />
+        </div>
+        <!-- Affirmation -->
+        <div class="bg-[var(--bg-secondary)] rounded p-4 border border-[var(--border)] flex-1">
+          <h3 class="font-bold text-center mb-2">Affirmation 🧠</h3>
+          <input id="dash-affirmation" type="text" class="w-full text-center bg-[var(--bg-card)] border border-[var(--border)] rounded px-2 py-1 text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]" placeholder="You got this." />
+        </div>
+      </div>
+
+      <!-- Overall Progress -->
+      <div class="xl:col-span-3 bg-[var(--bg-secondary)] rounded p-4 border border-[var(--border)] flex flex-col items-center justify-center min-h-[300px]">
+         <h3 class="font-bold mb-6 text-center text-[var(--text-primary)]">Overall Progress</h3>
+         <div class="relative w-[180px] h-[180px]">
+           <svg width="180" height="180" class="transform -rotate-90">
+             <circle cx="90" cy="90" r="75" stroke="var(--bg-card)" stroke-width="18" fill="none" />
+             <circle id="dash-donut-progress" cx="90" cy="90" r="75" stroke="var(--accent)" stroke-width="18" fill="none" stroke-dasharray="471.2" stroke-dashoffset="471.2" stroke-linecap="round" class="transition-all duration-1000 ease-out" />
+           </svg>
+           <div class="absolute inset-0 flex flex-col items-center justify-center text-[var(--text-primary)]">
+             <span id="dash-donut-text" class="text-4xl font-bold">0%</span>
+           </div>
+         </div>
+         <p id="dash-donut-subtext" class="text-sm font-bold mt-4 text-[var(--text-secondary)]">0 / 0 completed</p>
+      </div>
+
+      <!-- Habit Tracker -->
+      <div class="xl:col-span-6 bg-[var(--bg-secondary)] rounded p-4 border border-[var(--border)] flex flex-col overflow-x-auto min-h-[300px]">
+        <h3 class="font-bold text-center w-full mb-4 text-[var(--text-primary)]">Habit tracker</h3>
+        
+        <div class="grid grid-cols-[140px_repeat(7,28px)_1fr] gap-2 text-[10px] font-bold text-center uppercase min-w-[500px] mb-2 border-b border-[var(--border)] pb-2">
+           <div class="text-left pl-2">Habit</div>
+           <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+           <div>Progress</div>
+        </div>
+        
+        <div id="habits-list" class="space-y-[2px] min-w-[500px] flex-1 overflow-y-auto pr-2">
+          <div class="text-center text-sm text-[var(--text-muted)] py-4">Loading...</div>
+        </div>
+        
+        <div class="mt-4 min-w-[500px] border-t border-[var(--border)] pt-4">
+          <form id="add-habit-form" class="flex items-center gap-2 text-xs">
+            <input type="text" id="new-habit-name" required placeholder="New habit..." class="w-[140px] bg-[var(--bg-card)] border border-[var(--border)] rounded px-2 py-1 outline-none text-[var(--text-primary)] focus:border-[var(--accent)]" />
+            <select id="new-habit-emoji" class="bg-[var(--bg-card)] border border-[var(--border)] rounded px-1 py-1 text-[var(--text-primary)]">
+              <option value="💧">💧</option>
+              <option value="📚">📚</option>
+              <option value="🏃">🏃</option>
+              <option value="🧘">🧘</option>
+              <option value="✨">✨</option>
+              <option value="💊">💊</option>
+              <option value="🚭">🚭</option>
+              <option value="💸">💸</option>
+              <option value="🌅">🌅</option>
+            </select>
+            <input type="color" id="new-habit-color" value="#f472b6" class="w-6 h-6 p-0 border-0 rounded cursor-pointer" />
+            <button type="submit" class="bg-[var(--accent)] text-white px-3 py-1 rounded font-bold hover:opacity-80 transition-opacity">+ Add</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Row: Planner Columns -->
+    <div class="flex overflow-x-auto gap-2 pb-4 pt-2">
+      <DayColumn dayId="monday" dayName="Monday" />
+      <DayColumn dayId="tuesday" dayName="Tuesday" />
+      <DayColumn dayId="wednesday" dayName="Wednesday" />
+      <DayColumn dayId="thursday" dayName="Thursday" />
+      <DayColumn dayId="friday" dayName="Friday" />
+      <DayColumn dayId="saturday" dayName="Saturday" />
+      <DayColumn dayId="sunday" dayName="Sunday" />
+    </div>
+
+  </div>
+
+  <TaskItem />
+
+  <!-- Habit Row Template -->
+  <template id="habit-row-template">
+    <div class="habit-row grid grid-cols-[140px_repeat(7,28px)_1fr] gap-2 items-center text-sm group hover:bg-[var(--bg-card)] rounded transition-colors px-1 py-1">
+      <div class="flex items-center gap-2 pl-1 truncate">
+        <button class="habit-delete-btn opacity-0 group-hover:opacity-100 text-[var(--danger)] hover:scale-110 transition-all cursor-pointer" title="Delete">
+           <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+        <span class="habit-emoji text-sm"></span>
+        <span class="habit-name font-medium text-[var(--text-primary)] truncate text-xs"></span>
+      </div>
+      <div class="flex justify-center"><input type="checkbox" data-day="0" class="habit-tick w-[18px] h-[18px] rounded cursor-pointer appearance-none checked:bg-[var(--accent)] border border-[var(--text-muted)] transition-colors" /></div>
+      <div class="flex justify-center"><input type="checkbox" data-day="1" class="habit-tick w-[18px] h-[18px] rounded cursor-pointer appearance-none checked:bg-[var(--accent)] border border-[var(--text-muted)] transition-colors" /></div>
+      <div class="flex justify-center"><input type="checkbox" data-day="2" class="habit-tick w-[18px] h-[18px] rounded cursor-pointer appearance-none checked:bg-[var(--accent)] border border-[var(--text-muted)] transition-colors" /></div>
+      <div class="flex justify-center"><input type="checkbox" data-day="3" class="habit-tick w-[18px] h-[18px] rounded cursor-pointer appearance-none checked:bg-[var(--accent)] border border-[var(--text-muted)] transition-colors" /></div>
+      <div class="flex justify-center"><input type="checkbox" data-day="4" class="habit-tick w-[18px] h-[18px] rounded cursor-pointer appearance-none checked:bg-[var(--accent)] border border-[var(--text-muted)] transition-colors" /></div>
+      <div class="flex justify-center"><input type="checkbox" data-day="5" class="habit-tick w-[18px] h-[18px] rounded cursor-pointer appearance-none checked:bg-[var(--accent)] border border-[var(--text-muted)] transition-colors" /></div>
+      <div class="flex justify-center"><input type="checkbox" data-day="6" class="habit-tick w-[18px] h-[18px] rounded cursor-pointer appearance-none checked:bg-[var(--accent)] border border-[var(--text-muted)] transition-colors" /></div>
+      
+      <div class="flex items-center gap-2 pl-2 pr-1">
+        <div class="flex-1 h-2 bg-[var(--bg-card)] border border-[var(--border)] rounded-full overflow-hidden">
+          <div class="habit-bar h-full bg-[var(--accent)] transition-all" style="width: 0%"></div>
+        </div>
+        <div class="font-bold text-[10px] w-8 text-right text-[var(--text-primary)] habit-percent">0%</div>
+      </div>
+    </div>
+  </template>
+
+  <style>
+    .habit-tick:checked {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3E%3C/svg%3E");
+      background-size: 80% 80%; background-position: center; background-repeat: no-repeat;
+      border-color: transparent !important;
+    }
+  </style>
+
+  <script>
+    import { v4 as uuidv4 } from 'uuid';
+    import { load, save, getCachedData } from '../lib/storage';
+    import { getCurrentWeekKey, getWeekRange, getWeekDays, getPreviousWeekKey, getNextWeekKey } from '../lib/week-utils';
+    import type { WeekTickData } from '../lib/data-model';
+
+    let currentWeekKey = getCurrentWeekKey();
+    let data: WeekTickData | null = getCachedData();
+
+    const saveStatus = document.getElementById('dash-save-status');
+    const focusInput = document.getElementById('dash-focus') as HTMLInputElement | null;
+    const rewardInput = document.getElementById('dash-reward') as HTMLInputElement | null;
+    const affirmationInput = document.getElementById('dash-affirmation') as HTMLInputElement | null;
+    const taskTemplate = document.getElementById('task-item-template') as HTMLTemplateElement;
+    const habitTemplate = document.getElementById('habit-row-template') as HTMLTemplateElement;
+
+    function triggerSave() {
+      if (!data) return;
+      if (saveStatus) {
+        saveStatus.textContent = 'Saving...';
+        saveStatus.classList.remove('opacity-0');
+        saveStatus.classList.add('opacity-100');
+      }
+      save(data).then(() => {
+        if (saveStatus) {
+          saveStatus.textContent = 'Saved ✓';
+          setTimeout(() => saveStatus.classList.add('opacity-0'), 2000);
+        }
+      });
+    }
+
+    function ensureWeekData() {
+      if (!data) return;
+      if (!data.weeks[currentWeekKey]) {
+        data.weeks[currentWeekKey] = {
+          weekKey: currentWeekKey, focus: '', reward: '', affirmation: '',
+          days: { monday: {tasks:[]}, tuesday: {tasks:[]}, wednesday: {tasks:[]}, thursday: {tasks:[]}, friday: {tasks:[]}, saturday: {tasks:[]}, sunday: {tasks:[]} }
+        };
+      }
+    }
+
+    function calculateOverallProgress() {
+      if (!data) return;
+      const weekData = data.weeks[currentWeekKey];
+      let totalTasks = 0;
+      let doneTasks = 0;
+      
+      const dayKeys = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'] as const;
+      dayKeys.forEach(day => {
+        const tasks = weekData.days[day]?.tasks || [];
+        totalTasks += tasks.length;
+        doneTasks += tasks.filter((t: any) => t.done).length;
+      });
+
+      const percent = totalTasks ? (doneTasks / totalTasks) * 100 : 0;
+      const donutProgress = document.getElementById('dash-donut-progress');
+      const donutText = document.getElementById('dash-donut-text');
+      const donutSubtext = document.getElementById('dash-donut-subtext');
+
+      if (donutProgress) {
+        const offset = 471.2 - (percent / 100) * 471.2;
+        donutProgress.style.strokeDashoffset = offset.toString();
+      }
+      if (donutText) donutText.textContent = `${Math.round(percent)}%`;
+      if (donutSubtext) donutSubtext.textContent = `${doneTasks} / ${totalTasks} completed`;
+    }
+
+    function updateHabitsUI() {
+      if (!data || !habitTemplate) return;
+      const habitsList = document.getElementById('habits-list');
+      if (!habitsList) return;
+      
+      habitsList.innerHTML = '';
+      if (data.habits.length === 0) {
+        habitsList.innerHTML = '<div class="text-center text-sm text-[var(--text-muted)] py-4">No habits yet.</div>';
+        return;
+      }
+
+      const days = getWeekDays(currentWeekKey);
+      const dateStrings = days.map(d => d.toISOString().split('T')[0]);
+
+      data.habits.forEach((habit, hIndex) => {
+        const clone = habitTemplate.content.cloneNode(true) as HTMLElement;
+        const row = clone.querySelector('.habit-row') as HTMLElement;
+        
+        (row.querySelector('.habit-emoji') as HTMLElement).textContent = habit.emoji || '✨';
+        (row.querySelector('.habit-name') as HTMLElement).textContent = habit.name;
+        
+        let doneCount = 0;
+        const ticks = row.querySelectorAll('.habit-tick');
+        ticks.forEach(tick => {
+          const t = tick as HTMLInputElement;
+          const dayIndex = parseInt(t.getAttribute('data-day') || '0');
+          const dateStr = dateStrings[dayIndex];
+          
+          if (habit.logs[dateStr]) {
+            t.checked = true;
+            t.style.backgroundColor = habit.color;
+            doneCount++;
+          }
+
+          t.addEventListener('change', (e) => {
+            const target = e.target as HTMLInputElement;
+            if (target.checked) {
+              habit.logs[dateStr] = true;
+              target.style.backgroundColor = habit.color;
+            } else {
+              delete habit.logs[dateStr];
+              target.style.backgroundColor = '';
+            }
+            triggerSave();
+            updateHabitsUI(); // re-render to update percentages
+          });
+        });
+
+        const percent = Math.round((doneCount / 7) * 100);
+        (row.querySelector('.habit-percent') as HTMLElement).textContent = `${percent}%`;
+        const bar = row.querySelector('.habit-bar') as HTMLElement;
+        bar.style.width = `${percent}%`;
+        bar.style.backgroundColor = habit.color;
+
+        row.querySelector('.habit-delete-btn')?.addEventListener('click', () => {
+          if (confirm('Delete this habit?')) {
+            data!.habits.splice(hIndex, 1);
+            triggerSave();
+            updateHabitsUI();
+          }
+        });
+
+        habitsList.appendChild(row);
+      });
+    }
+
+    function updateDayColumn(dayId: string, dateStr: string) {
+      if (!data) return;
+      const col = document.querySelector(`.day-column[data-day="${dayId}"]`);
+      if (!col) return;
+      
+      const dateEl = col.querySelector('.day-date');
+      if (dateEl) dateEl.textContent = dateStr;
+
+      const tasksContainer = col.querySelector('.tasks-container');
+      if (!tasksContainer) return;
+      tasksContainer.innerHTML = '';
+
+      const weekData = data.weeks[currentWeekKey];
+      const tasks = (weekData.days as any)[dayId].tasks;
+
+      let doneCount = 0;
+      tasks.forEach((task: any, index: number) => {
+        if (task.done) doneCount++;
+        const clone = taskTemplate.content.cloneNode(true) as HTMLElement;
+        const item = clone.querySelector('.task-item') as HTMLElement;
+        const checkbox = item.querySelector('.task-checkbox') as HTMLInputElement;
+        const input = item.querySelector('.task-text') as HTMLInputElement;
+        const deleteBtn = item.querySelector('.task-delete-btn') as HTMLButtonElement;
+
+        checkbox.checked = task.done;
+        input.value = task.text;
+        
+        if (task.done) {
+          input.classList.add('line-through', 'text-[var(--text-muted)]');
+        }
+
+        checkbox.addEventListener('change', () => {
+          task.done = checkbox.checked;
+          triggerSave();
+          updateDashboard(); // re-render to update donuts & overall
+        });
+
+        input.addEventListener('input', () => {
+          task.text = input.value;
+          triggerSave();
+        });
+
+        deleteBtn.addEventListener('click', () => {
+          tasks.splice(index, 1);
+          triggerSave();
+          updateDashboard();
+        });
+
+        tasksContainer.appendChild(item);
+      });
+
+      // Update Column Counters
+      const total = tasks.length;
+      const leftCount = total - doneCount;
+      const percent = total > 0 ? (doneCount / total) * 100 : 0;
+      
+      const doneEl = col.querySelector('.day-done-count');
+      const leftEl = col.querySelector('.day-left-count');
+      if (doneEl) doneEl.textContent = doneCount.toString();
+      if (leftEl) leftEl.textContent = leftCount.toString();
+
+      // Update Donut
+      const donutProgress = col.querySelector('.donut-progress') as HTMLElement | null;
+      const donutText = col.querySelector('.donut-text');
+      if (donutProgress) {
+        const offset = 201 - (percent / 100) * 201;
+        donutProgress.style.strokeDashoffset = offset.toString();
+      }
+      if (donutText) {
+        donutText.textContent = `${Math.round(percent)}%`;
+      }
+    }
+
+    function updateDashboard() {
+      if (!data) return;
+      ensureWeekData();
+
+      const weekLabel = document.getElementById('current-week-label');
+      const weekRangeDisplay = document.getElementById('current-week-range');
+      const dashWeekRange = document.getElementById('dash-week-range');
+      
+      const labelText = `Week ${currentWeekKey.split('-W')[1]}`;
+      const rangeText = getWeekRange(currentWeekKey);
+      
+      if (weekLabel) weekLabel.textContent = labelText;
+      if (weekRangeDisplay) weekRangeDisplay.textContent = rangeText;
+      if (dashWeekRange) dashWeekRange.textContent = rangeText;
+
+      const weekData = data.weeks[currentWeekKey];
+      if (focusInput) focusInput.value = weekData.focus;
+      if (rewardInput) rewardInput.value = weekData.reward;
+      if (affirmationInput) affirmationInput.value = weekData.affirmation;
+
+      const days = getWeekDays(currentWeekKey);
+      const dayNames = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+      
+      days.forEach(d => {
+        const dayStr = dayNames[d.getDay()];
+        const dateStr = `${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}`;
+        updateDayColumn(dayStr, dateStr);
+      });
+
+      calculateOverallProgress();
+      updateHabitsUI();
+    }
+
+    // Event Listeners
+    [focusInput, rewardInput, affirmationInput].forEach(el => {
+      el?.addEventListener('input', (e) => {
+        if (!data) return;
+        const target = e.target as HTMLInputElement;
+        const id = target.id.replace('dash-', '');
+        (data.weeks[currentWeekKey] as any)[id] = target.value;
+        triggerSave();
+      });
+    });
+
+    document.querySelectorAll('.add-task-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        if (!data) return;
+        const col = (e.target as HTMLElement).closest('.day-column');
+        if (!col) return;
+        const dayId = col.getAttribute('data-day');
+        if (dayId) {
+          (data.weeks[currentWeekKey].days as any)[dayId].tasks.push({
+            id: uuidv4(),
+            text: '',
+            done: false,
+            createdAt: new Date().toISOString()
+          });
+          triggerSave();
+          updateDashboard();
+        }
+      });
+    });
+
+    document.getElementById('add-habit-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!data) return;
+      const name = (document.getElementById('new-habit-name') as HTMLInputElement).value;
+      const emoji = (document.getElementById('new-habit-emoji') as HTMLSelectElement).value;
+      const color = (document.getElementById('new-habit-color') as HTMLInputElement).value;
+      
+      data.habits.push({ id: uuidv4(), name, emoji, color, logs: {}, createdAt: new Date().toISOString() });
+      triggerSave();
+      updateHabitsUI();
+      (e.target as HTMLFormElement).reset();
+      (document.getElementById('new-habit-color') as HTMLInputElement).value = '#f472b6';
+    });
+
+    document.getElementById('prev-week-btn')?.addEventListener('click', () => {
+      currentWeekKey = getPreviousWeekKey(currentWeekKey);
+      updateDashboard();
+    });
+
+    document.getElementById('next-week-btn')?.addEventListener('click', () => {
+      currentWeekKey = getNextWeekKey(currentWeekKey);
+      updateDashboard();
+    });
+
+    async function init() {
+      try {
+        data = await load();
+        updateDashboard();
+      } catch (err) {
+        console.error('Dash load failed', err);
+      }
+    }
+    
+    if (typeof window !== 'undefined') init();
+  </script>
+</AppLayout>

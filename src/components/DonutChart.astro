@@ -1,0 +1,40 @@
+---
+export interface Props {
+  percent: number;
+  size?: number;
+  color?: string;
+}
+
+const { percent = 0, size = 80, color = 'var(--accent)' } = Astro.props;
+const radius = size / 2 - 4;
+const circumference = 2 * Math.PI * radius;
+const offset = circumference - (percent / 100) * circumference;
+---
+
+<div class="relative inline-flex items-center justify-center" style={`width: ${size}px; height: ${size}px;`}>
+  <svg width={size} height={size} class="transform -rotate-90">
+    <circle
+      cx={size / 2}
+      cy={size / 2}
+      r={radius}
+      stroke="var(--border)"
+      stroke-width="8"
+      fill="none"
+    />
+    <circle
+      cx={size / 2}
+      cy={size / 2}
+      r={radius}
+      stroke={color}
+      stroke-width="8"
+      fill="none"
+      stroke-dasharray={circumference}
+      stroke-dashoffset={offset}
+      stroke-linecap="round"
+      class="transition-all duration-1000 ease-out"
+    />
+  </svg>
+  <div class="absolute inset-0 flex items-center justify-center font-bold text-[var(--text-primary)]" style={`font-size: ${size / 4}px;`}>
+    {Math.round(percent)}%
+  </div>
+</div>

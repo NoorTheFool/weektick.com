@@ -1,0 +1,118 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import AuthGuard from '../components/AuthGuard.astro';
+---
+
+<AppLayout title="History - WeekTick">
+  <AuthGuard />
+  <div class="max-w-4xl mx-auto flex flex-col h-full">
+    <div class="flex items-center justify-between mb-6">
+      <h1 class="text-3xl font-bold text-[var(--text-primary)]">History</h1>
+    </div>
+
+    <div id="history-list" class="space-y-4">
+       <div class="p-8 text-center text-[var(--text-muted)]">Loading past weeks...</div>
+    </div>
+  </div>
+
+  <template id="history-card-template">
+    <details class="bg-[var(--bg-card)] rounded-xl border border-[var(--border)] shadow-[var(--shadow)] overflow-hidden group">
+      <summary class="p-4 cursor-pointer flex items-center justify-between hover:bg-[var(--bg-hover)] transition-colors list-none">
+        <div class="flex flex-col">
+          <h3 class="font-bold text-[var(--text-primary)] text-lg week-title">Week of ...</h3>
+          <span class="text-sm text-[var(--text-secondary)] week-stats">0/0 tasks ✓ | 0% complete</span>
+        </div>
+        <div class="text-[var(--text-secondary)] group-open:rotate-180 transition-transform">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+        </div>
+      </summary>
+      <div class="p-4 border-t border-[var(--border)] bg-[var(--bg-secondary)] text-sm">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <div>
+            <span class="font-medium text-[var(--text-secondary)] block text-xs uppercase tracking-wider mb-1">Focus</span>
+            <p class="text-[var(--text-primary)] week-focus italic">None</p>
+          </div>
+          <div>
+            <span class="font-medium text-[var(--text-secondary)] block text-xs uppercase tracking-wider mb-1">Reward</span>
+            <p class="text-[var(--text-primary)] week-reward italic">None</p>
+          </div>
+        </div>
+        <div>
+          <span class="font-medium text-[var(--text-secondary)] block text-xs uppercase tracking-wider mb-2">Daily Summary</span>
+          <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2 week-days">
+            <!-- Filled by JS -->
+          </div>
+        </div>
+      </div>
+    </details>
+  </template>
+
+  <script>
+    import { load, getCachedData } from '../lib/storage';
+    import { getWeekRange, formatDate, getWeekDays } from '../lib/week-utils';
+
+    let data = getCachedData();
+    const historyList = document.getElementById('history-list');
+    const template = document.getElementById('history-card-template') as HTMLTemplateElement | null;
+
+    function updateHistoryUI() {
+      if (!data || !historyList || !template) return;
+      historyList.innerHTML = '';
+
+      const weeks = Object.values(data.weeks).sort((a, b) => b.weekKey.localeCompare(a.weekKey));
+
+      if (weeks.length === 0) {
+        historyList.innerHTML = '<div class="p-8 text-center text-[var(--text-muted)] flex flex-col items-center"><span class="text-4xl mb-4">🕰️</span><p>No history yet. Start planning your week!</p></div>';
+        return;
+      }
+
+      weeks.forEach(week => {
+        let totalTasks = 0;
+        let doneTasks = 0;
+        const daysKeys = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'] as const;
+        
+        daysKeys.forEach(day => {
+          const tasks = week.days[day]?.tasks || [];
+          totalTasks += tasks.length;
+          doneTasks += tasks.filter((t: any) => t.done).length;
+        });
+
+        const percent = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+
+        const clone = template.content.cloneNode(true) as DocumentFragment;
+        (clone.querySelector('.week-title') as HTMLElement).textContent = getWeekRange(week.weekKey);
+        (clone.querySelector('.week-stats') as HTMLElement).textContent = `${doneTasks}/${totalTasks} tasks ✓ | ${percent}% complete`;
+        (clone.querySelector('.week-focus') as HTMLElement).textContent = week.focus || 'None';
+        (clone.querySelector('.week-reward') as HTMLElement).textContent = week.reward || 'None';
+
+        const daysContainer = clone.querySelector('.week-days');
+        daysKeys.forEach((day, idx) => {
+          const tasks = week.days[day]?.tasks || [];
+          const d = tasks.filter((t: any) => t.done).length;
+          const t = tasks.length;
+          
+          const div = document.createElement('div');
+          div.className = 'bg-[var(--bg-card)] border border-[var(--border)] rounded p-2 text-center shadow-sm';
+          div.innerHTML = `
+            <span class="block text-[10px] font-bold text-[var(--text-secondary)] uppercase">${day.slice(0,3)}</span>
+            <span class="block text-lg font-bold ${d === t && t > 0 ? 'text-[var(--success)]' : 'text-[var(--text-primary)]'}">${d}/${t}</span>
+          `;
+          if (daysContainer) daysContainer.appendChild(div);
+        });
+
+        historyList.appendChild(clone);
+      });
+    }
+
+    async function init() {
+      try {
+        data = await load();
+        updateHistoryUI();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    if (typeof window !== 'undefined') init();
+  </script>
+</AppLayout>

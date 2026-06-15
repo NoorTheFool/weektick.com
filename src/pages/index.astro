@@ -1,11 +1,37 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CalendarDays, CheckSquare, Clock } from 'lucide-astro';
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout title="WeekTick - Plan your week">
+  <div class="min-h-screen bg-gradient-to-br from-[var(--bg-primary)] to-[var(--accent-light)] dark:to-[var(--bg-secondary)] text-[var(--text-primary)] flex flex-col items-center justify-center p-6 relative overflow-hidden">
+    <div class="absolute top-0 w-full h-full bg-[radial-gradient(ellipse_at_top_right,_var(--accent-light),_transparent_50%)] opacity-50 dark:opacity-10 pointer-events-none"></div>
+    
+    <div class="max-w-4xl w-full flex flex-col items-center text-center z-10">
+      <h1 class="text-6xl font-extrabold mb-4 tracking-tight">WeekTick <span class="text-[var(--accent)]">✓</span></h1>
+      <p class="text-2xl text-[var(--text-secondary)] mb-12">Tick off your week. Build habits that last.</p>
+      
+      <a href="/login" class="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white px-8 py-4 rounded-full font-bold text-lg shadow-lg hover:shadow-xl transition-all hover:-translate-y-1">
+        Sign in with Google — It's Free
+      </a>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-24 w-full">
+        <div class="bg-[var(--bg-card)] p-8 rounded-2xl shadow-[var(--shadow)] border border-[var(--border)]">
+          <CalendarDays class="w-12 h-12 text-[var(--accent)] mb-4 mx-auto" />
+          <h3 class="text-xl font-bold mb-2">Weekly Planner</h3>
+          <p class="text-[var(--text-secondary)]">Plan your days with focus goals and daily task lists.</p>
+        </div>
+        <div class="bg-[var(--bg-card)] p-8 rounded-2xl shadow-[var(--shadow)] border border-[var(--border)]">
+          <CheckSquare class="w-12 h-12 text-[var(--accent)] mb-4 mx-auto" />
+          <h3 class="text-xl font-bold mb-2">Habit Tracker</h3>
+          <p class="text-[var(--text-secondary)]">Build consistency with a visual weekly habit matrix.</p>
+        </div>
+        <div class="bg-[var(--bg-card)] p-8 rounded-2xl shadow-[var(--shadow)] border border-[var(--border)]">
+          <Clock class="w-12 h-12 text-[var(--accent)] mb-4 mx-auto" />
+          <h3 class="text-xl font-bold mb-2">Lifetime History</h3>
+          <p class="text-[var(--text-secondary)]">Look back at your past achievements and progress.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,222 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import AuthGuard from '../components/AuthGuard.astro';
+---
+
+<AppLayout title="Settings - WeekTick">
+  <AuthGuard />
+  <div class="max-w-3xl mx-auto flex flex-col h-full pb-10">
+    <div class="flex items-center justify-between mb-8">
+      <h1 class="text-3xl font-bold text-[var(--text-primary)]">Settings</h1>
+      <div id="settings-save-status" class="text-sm text-[var(--text-muted)] font-medium transition-opacity opacity-0">Saving...</div>
+    </div>
+
+    <div class="space-y-8">
+      
+      <!-- Appearance -->
+      <section class="bg-[var(--bg-card)] rounded-xl border border-[var(--border)] shadow-[var(--shadow)] p-6">
+        <h2 class="text-xl font-bold text-[var(--text-primary)] mb-4 border-b border-[var(--border)] pb-2">Appearance</h2>
+        
+        <div class="space-y-6">
+          <div>
+            <label class="block text-sm font-medium text-[var(--text-secondary)] mb-2">Theme</label>
+            <div class="flex gap-2">
+              <button class="theme-btn flex-1 py-2 rounded-md border border-[var(--border)] bg-[var(--bg-secondary)] hover:bg-[var(--bg-hover)] text-[var(--text-primary)] font-medium transition-colors" data-theme="light">Light</button>
+              <button class="theme-btn flex-1 py-2 rounded-md border border-[var(--border)] bg-[var(--bg-secondary)] hover:bg-[var(--bg-hover)] text-[var(--text-primary)] font-medium transition-colors" data-theme="dark">Dark</button>
+              <button class="theme-btn flex-1 py-2 rounded-md border border-[var(--border)] bg-[var(--bg-secondary)] hover:bg-[var(--bg-hover)] text-[var(--text-primary)] font-medium transition-colors" data-theme="system">System</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-[var(--text-secondary)] mb-2">Accent Color</label>
+            <div class="flex flex-wrap gap-3 items-center">
+              <button class="color-btn w-8 h-8 rounded-full border-2 border-transparent hover:scale-110 transition-transform focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--bg-primary)]" data-color="#6366f1" style="background-color: #6366f1;"></button>
+              <button class="color-btn w-8 h-8 rounded-full border-2 border-transparent hover:scale-110 transition-transform focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--bg-primary)]" data-color="#ec4899" style="background-color: #ec4899;"></button>
+              <button class="color-btn w-8 h-8 rounded-full border-2 border-transparent hover:scale-110 transition-transform focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--bg-primary)]" data-color="#f59e0b" style="background-color: #f59e0b;"></button>
+              <button class="color-btn w-8 h-8 rounded-full border-2 border-transparent hover:scale-110 transition-transform focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--bg-primary)]" data-color="#10b981" style="background-color: #10b981;"></button>
+              <button class="color-btn w-8 h-8 rounded-full border-2 border-transparent hover:scale-110 transition-transform focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--bg-primary)]" data-color="#3b82f6" style="background-color: #3b82f6;"></button>
+              <button class="color-btn w-8 h-8 rounded-full border-2 border-transparent hover:scale-110 transition-transform focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--bg-primary)]" data-color="#8b5cf6" style="background-color: #8b5cf6;"></button>
+              <div class="h-8 w-px bg-[var(--border)] mx-1"></div>
+              <input type="color" id="custom-color" class="w-8 h-8 p-0 border-0 rounded cursor-pointer bg-transparent" title="Custom color" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Account -->
+      <section class="bg-[var(--bg-card)] rounded-xl border border-[var(--border)] shadow-[var(--shadow)] p-6">
+        <h2 class="text-xl font-bold text-[var(--text-primary)] mb-4 border-b border-[var(--border)] pb-2">Account & Data</h2>
+        
+        <div class="flex items-center gap-4 mb-6">
+          <img id="settings-avatar" src="" class="w-16 h-16 rounded-full hidden border border-[var(--border)] object-cover" />
+          <div id="settings-avatar-fallback" class="w-16 h-16 rounded-full bg-[var(--accent)] text-white flex items-center justify-center font-bold text-2xl">U</div>
+          <div>
+            <h3 id="settings-name" class="font-bold text-[var(--text-primary)] text-lg">Loading...</h3>
+            <p id="settings-email" class="text-[var(--text-secondary)] text-sm"></p>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <button id="export-btn" class="w-full flex justify-center items-center gap-2 py-2 px-4 border border-[var(--border)] rounded-md shadow-sm text-sm font-medium text-[var(--text-primary)] bg-[var(--bg-secondary)] hover:bg-[var(--bg-hover)] transition-colors">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+            Export My Data as JSON
+          </button>
+          <button id="signout-btn" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-[var(--danger)] hover:bg-red-600 transition-colors">
+            Sign Out
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script>
+    import { load, save, getCachedData } from '../lib/storage';
+    import { getUserInfo, signOut } from '../lib/google-auth';
+    import type { WeekTickData } from '../lib/data-model';
+
+    let data: WeekTickData | null = getCachedData();
+    const saveStatus = document.getElementById('settings-save-status');
+
+    function triggerSave() {
+      if (!data) return;
+      if (saveStatus) {
+        saveStatus.textContent = 'Saving...';
+        saveStatus.classList.remove('opacity-0');
+        saveStatus.classList.add('opacity-100');
+      }
+      save(data).then(() => {
+        if (saveStatus) {
+          saveStatus.textContent = 'Saved ✓';
+          setTimeout(() => saveStatus.classList.add('opacity-0'), 2000);
+        }
+      });
+    }
+
+    function applyTheme(theme: string | null) {
+      if (!theme) return;
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (theme === 'dark' || (theme === 'system' && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+      localStorage.setItem('weektick_theme', theme);
+    }
+
+    function applyColor(color: string | null) {
+      if (!color) return;
+      document.documentElement.style.setProperty('--accent', color);
+    }
+
+    function updateSettingsUI() {
+      if (!data) return;
+
+      const theme = data.settings.theme;
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        if (btn.getAttribute('data-theme') === theme) {
+          btn.classList.add('ring-2', 'ring-[var(--accent)]');
+        } else {
+          btn.classList.remove('ring-2', 'ring-[var(--accent)]');
+        }
+      });
+
+      const color = data.settings.accentColor;
+      let matched = false;
+      document.querySelectorAll('.color-btn').forEach(btn => {
+        if (btn.getAttribute('data-color') === color) {
+          btn.classList.add('border-[var(--text-primary)]');
+          matched = true;
+        } else {
+          btn.classList.remove('border-[var(--text-primary)]');
+        }
+      });
+      if (!matched) {
+        const customColor = document.getElementById('custom-color') as HTMLInputElement | null;
+        if (customColor) customColor.value = color;
+      }
+    }
+
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement;
+        const theme = target.getAttribute('data-theme');
+        if (data && theme) {
+          data.settings.theme = theme as "light" | "dark" | "system";
+          triggerSave();
+          updateSettingsUI();
+          applyTheme(theme);
+        }
+      });
+    });
+
+    document.querySelectorAll('.color-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement;
+        const color = target.getAttribute('data-color');
+        if (data && color) {
+          data.settings.accentColor = color;
+          triggerSave();
+          updateSettingsUI();
+          applyColor(color);
+        }
+      });
+    });
+
+    const customColorInput = document.getElementById('custom-color') as HTMLInputElement | null;
+    customColorInput?.addEventListener('change', (e) => {
+      const target = e.target as HTMLInputElement;
+      const color = target.value;
+      if (data) {
+        data.settings.accentColor = color;
+        triggerSave();
+        updateSettingsUI();
+        applyColor(color);
+      }
+    });
+
+    document.getElementById('signout-btn')?.addEventListener('click', signOut);
+
+    document.getElementById('export-btn')?.addEventListener('click', () => {
+      if (!data) return;
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `weektick-export-${new Date().toISOString().split('T')[0]}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    async function init() {
+      try {
+        const user = getUserInfo();
+        if (user) {
+          const avatar = document.getElementById('settings-avatar') as HTMLImageElement | null;
+          const fallback = document.getElementById('settings-avatar-fallback');
+          if (user.picture && avatar && fallback) {
+            avatar.src = user.picture;
+            avatar.classList.remove('hidden');
+            fallback.classList.add('hidden');
+          }
+          const nameEl = document.getElementById('settings-name');
+          const emailEl = document.getElementById('settings-email');
+          if (nameEl) nameEl.textContent = user.name || 'User';
+          if (emailEl) emailEl.textContent = user.email || '';
+        }
+
+        data = await load();
+        if (data) {
+          updateSettingsUI();
+          applyColor(data.settings.accentColor);
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    if (typeof window !== 'undefined') init();
+  </script>
+</AppLayout>

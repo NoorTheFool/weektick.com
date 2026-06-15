@@ -1,0 +1,15 @@
+---
+import { ChevronLeft, ChevronRight } from 'lucide-astro';
+---
+<div class="flex items-center justify-between bg-[var(--bg-card)] p-4 rounded-xl shadow-[var(--shadow)] border border-[var(--border)] mb-6">
+  <button id="prev-week-btn" class="p-2 hover:bg-[var(--bg-hover)] rounded-full transition-colors text-[var(--text-secondary)]">
+    <ChevronLeft class="w-6 h-6" />
+  </button>
+  <div class="text-center">
+    <h2 id="current-week-label" class="text-xl font-bold text-[var(--text-primary)]">Loading...</h2>
+    <p id="current-week-range" class="text-sm text-[var(--text-secondary)]"></p>
+  </div>
+  <button id="next-week-btn" class="p-2 hover:bg-[var(--bg-hover)] rounded-full transition-colors text-[var(--text-secondary)]">
+    <ChevronRight class="w-6 h-6" />
+  </button>
+</div>

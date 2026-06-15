@@ -1,0 +1,49 @@
+---
+---
+<div class="bg-[var(--bg-card)] rounded-xl border border-[var(--border)] shadow-[var(--shadow)] p-4 h-64">
+  <canvas id="weekly-bar-chart"></canvas>
+</div>
+<script>
+  import Chart from 'chart.js/auto';
+
+  declare global {
+    interface Window {
+      updateWeeklyBarChart: (dataArray: number[]) => void;
+      weeklyChartInstance: any;
+    }
+  }
+
+  // Export a function to update the chart, attaching it to window so other scripts can call it
+  window.updateWeeklyBarChart = function(dataArray: number[]) {
+    const ctx = document.getElementById('weekly-bar-chart') as HTMLCanvasElement;
+    if (!ctx) return;
+    
+    if (window.weeklyChartInstance) {
+      window.weeklyChartInstance.data.datasets[0].data = dataArray;
+      window.weeklyChartInstance.update();
+    } else {
+      const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+      window.weeklyChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+          datasets: [{
+            label: 'Tasks Completed',
+            data: dataArray,
+            backgroundColor: accent || 'rgba(99, 102, 241, 0.8)',
+            borderRadius: 4,
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, grid: { color: 'rgba(150, 150, 150, 0.1)' } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+  };
+</script>

@@ -1,0 +1,246 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import AuthGuard from '../components/AuthGuard.astro';
+import WeekSelector from '../components/WeekSelector.astro';
+---
+
+<AppLayout title="Habits - WeekTick">
+  <AuthGuard />
+  <div class="max-w-7xl mx-auto flex flex-col h-full min-h-[600px]">
+    <div class="flex items-center justify-between mb-4">
+      <h1 class="text-3xl font-bold text-[var(--text-primary)]">Habit Tracker</h1>
+      <div id="habits-save-status" class="text-sm text-[var(--text-muted)] font-medium transition-opacity opacity-0">Saving...</div>
+    </div>
+    
+    <WeekSelector />
+
+    <div class="bg-[var(--bg-card)] rounded-xl border border-[var(--border)] shadow-[var(--shadow)] overflow-hidden flex-1 flex flex-col">
+      <!-- Habit grid header -->
+      <div class="grid grid-cols-[minmax(150px,1fr)_repeat(7,minmax(40px,1fr))_80px_40px] gap-2 p-4 border-b border-[var(--border)] bg-[var(--bg-secondary)] text-center text-xs font-bold text-[var(--text-secondary)] uppercase tracking-wider min-w-[600px]">
+        <div class="text-left pl-2">Habit</div>
+        <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+        <div>Streak</div>
+        <div></div>
+      </div>
+      
+      <!-- Habits Container -->
+      <div id="habits-list" class="divide-y divide-[var(--border)] flex-1 overflow-x-auto min-w-[600px]">
+         <div class="p-8 text-center text-[var(--text-muted)]">Loading habits...</div>
+      </div>
+      
+      <!-- Add Habit Form -->
+      <div class="p-4 bg-[var(--bg-secondary)] border-t border-[var(--border)]">
+        <form id="add-habit-form" class="flex flex-wrap items-center gap-4">
+          <input type="text" id="new-habit-name" required placeholder="New habit name..." class="flex-1 min-w-[200px] bg-[var(--bg-primary)] border border-[var(--border)] rounded-lg px-4 py-2 focus:ring-2 focus:ring-[var(--accent)] outline-none text-[var(--text-primary)]" />
+          <select id="new-habit-emoji" class="bg-[var(--bg-primary)] border border-[var(--border)] rounded-lg px-4 py-2 focus:ring-2 focus:ring-[var(--accent)] outline-none text-[var(--text-primary)] cursor-pointer">
+            <option value="💧">💧</option>
+            <option value="📚">📚</option>
+            <option value="🏃">🏃</option>
+            <option value="🧘">🧘</option>
+            <option value="🍎">🍎</option>
+            <option value="💻">💻</option>
+            <option value="✨">✨</option>
+          </select>
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-medium text-[var(--text-secondary)]">Color:</span>
+            <input type="color" id="new-habit-color" value="#6366f1" class="w-10 h-10 p-1 bg-[var(--bg-primary)] border border-[var(--border)] rounded cursor-pointer" />
+          </div>
+          <button type="submit" class="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white px-6 py-2 rounded-lg font-bold transition-colors whitespace-nowrap shadow-sm">
+            + Add Habit
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <template id="habit-row-template">
+    <div class="habit-row grid grid-cols-[minmax(150px,1fr)_repeat(7,minmax(40px,1fr))_80px_40px] gap-2 p-2 items-center hover:bg-[var(--bg-hover)] transition-colors group">
+      <div class="flex items-center gap-3 pl-2 truncate">
+        <span class="habit-emoji text-xl"></span>
+        <span class="habit-name font-bold text-[var(--text-primary)] truncate"></span>
+      </div>
+      <!-- 7 checkboxes -->
+      <div class="flex justify-center"><input type="checkbox" data-day="0" class="habit-tick w-6 h-6 rounded cursor-pointer appearance-none checked:bg-[var(--accent)] border-2 border-[var(--border)] transition-colors" /></div>
+      <div class="flex justify-center"><input type="checkbox" data-day="1" class="habit-tick w-6 h-6 rounded cursor-pointer appearance-none checked:bg-[var(--accent)] border-2 border-[var(--border)] transition-colors" /></div>
+      <div class="flex justify-center"><input type="checkbox" data-day="2" class="habit-tick w-6 h-6 rounded cursor-pointer appearance-none checked:bg-[var(--accent)] border-2 border-[var(--border)] transition-colors" /></div>
+      <div class="flex justify-center"><input type="checkbox" data-day="3" class="habit-tick w-6 h-6 rounded cursor-pointer appearance-none checked:bg-[var(--accent)] border-2 border-[var(--border)] transition-colors" /></div>
+      <div class="flex justify-center"><input type="checkbox" data-day="4" class="habit-tick w-6 h-6 rounded cursor-pointer appearance-none checked:bg-[var(--accent)] border-2 border-[var(--border)] transition-colors" /></div>
+      <div class="flex justify-center"><input type="checkbox" data-day="5" class="habit-tick w-6 h-6 rounded cursor-pointer appearance-none checked:bg-[var(--accent)] border-2 border-[var(--border)] transition-colors" /></div>
+      <div class="flex justify-center"><input type="checkbox" data-day="6" class="habit-tick w-6 h-6 rounded cursor-pointer appearance-none checked:bg-[var(--accent)] border-2 border-[var(--border)] transition-colors" /></div>
+      
+      <div class="text-center font-bold text-[var(--text-secondary)] habit-streak bg-[var(--bg-secondary)] py-1 rounded-md">🔥 0</div>
+      <div class="flex justify-center">
+        <button class="habit-delete-btn opacity-0 group-hover:opacity-100 p-2 text-[var(--text-muted)] hover:text-[var(--danger)] hover:bg-red-50 dark:hover:bg-red-900/20 rounded-md transition-all" title="Delete habit">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+        </button>
+      </div>
+    </div>
+  </template>
+
+  <style>
+    /* Custom checkmark for habit ticks */
+    .habit-tick:checked {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3E%3C/svg%3E");
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+  </style>
+
+  <script>
+    import { v4 as uuidv4 } from 'uuid';
+    import { load, save, getCachedData } from '../lib/storage';
+    import { getCurrentWeekKey, getWeekDays, getWeekRange, getPreviousWeekKey, getNextWeekKey } from '../lib/week-utils';
+
+    let currentWeekKey = getCurrentWeekKey();
+    let data = getCachedData();
+
+    const saveStatus = document.getElementById('habits-save-status');
+    const habitsList = document.getElementById('habits-list');
+    const addForm = document.getElementById('add-habit-form');
+    const template = document.getElementById('habit-row-template');
+    
+    const weekLabel = document.getElementById('current-week-label');
+    const weekRange = document.getElementById('current-week-range');
+    const prevBtn = document.getElementById('prev-week-btn');
+    const nextBtn = document.getElementById('next-week-btn');
+
+    function triggerSave() {
+      if (saveStatus) {
+        saveStatus.textContent = 'Saving...';
+        saveStatus.classList.remove('opacity-0');
+        saveStatus.classList.add('opacity-100');
+      }
+      save(data).then(() => {
+        if (saveStatus) {
+          saveStatus.textContent = 'Saved ✓';
+          setTimeout(() => saveStatus.classList.add('opacity-0'), 2000);
+        }
+      });
+    }
+
+    function calculateStreak(habit) {
+      let streak = 0;
+      let d = new Date();
+      d.setHours(0,0,0,0);
+      
+      for (let i = 0; i < 365; i++) {
+        const dateStr = d.toISOString().split('T')[0];
+        if (habit.logs[dateStr]) {
+          streak++;
+        } else if (i > 0) {
+          break;
+        }
+        d.setDate(d.getDate() - 1);
+      }
+      return streak;
+    }
+
+    function updateHabitsUI() {
+      if (!data) return;
+
+      if (weekLabel) weekLabel.textContent = `Week ${currentWeekKey.split('-W')[1]}`;
+      if (weekRange) weekRange.textContent = getWeekRange(currentWeekKey);
+
+      if (!habitsList || !template) return;
+      habitsList.innerHTML = '';
+
+      if (data.habits.length === 0) {
+        habitsList.innerHTML = '<div class="p-8 text-center text-[var(--text-muted)] flex flex-col items-center"><span class="text-4xl mb-4">🌱</span><p>No habits added yet. Create one below!</p></div>';
+        return;
+      }
+
+      const days = getWeekDays(currentWeekKey);
+      const dateStrings = days.map(d => d.toISOString().split('T')[0]);
+
+      data.habits.forEach((habit, hIndex) => {
+        const clone = template.content.cloneNode(true);
+        const row = clone.querySelector('.habit-row');
+        
+        row.querySelector('.habit-emoji').textContent = habit.emoji;
+        row.querySelector('.habit-name').textContent = habit.name;
+        
+        const streak = calculateStreak(habit);
+        row.querySelector('.habit-streak').textContent = `🔥 ${streak}`;
+        
+        const ticks = row.querySelectorAll('.habit-tick');
+        ticks.forEach(tick => {
+          const dayIndex = parseInt(tick.getAttribute('data-day'));
+          const dateStr = dateStrings[dayIndex];
+          
+          if (habit.logs[dateStr]) {
+            tick.checked = true;
+            tick.style.backgroundColor = habit.color;
+            tick.style.borderColor = habit.color;
+          }
+
+          tick.addEventListener('change', (e) => {
+            if (e.target.checked) {
+              habit.logs[dateStr] = true;
+              e.target.style.backgroundColor = habit.color;
+              e.target.style.borderColor = habit.color;
+            } else {
+              delete habit.logs[dateStr];
+              e.target.style.backgroundColor = '';
+              e.target.style.borderColor = '';
+            }
+            triggerSave();
+            row.querySelector('.habit-streak').textContent = `🔥 ${calculateStreak(habit)}`;
+          });
+        });
+
+        row.querySelector('.habit-delete-btn').addEventListener('click', () => {
+          if(confirm('Delete this habit permanently?')) {
+            data.habits.splice(hIndex, 1);
+            triggerSave();
+            updateHabitsUI();
+          }
+        });
+
+        habitsList.appendChild(row);
+      });
+    }
+
+    addForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!data) return;
+      
+      const name = document.getElementById('new-habit-name').value;
+      const emoji = document.getElementById('new-habit-emoji').value;
+      const color = document.getElementById('new-habit-color').value;
+      
+      data.habits.push({
+        id: uuidv4(),
+        name, emoji, color,
+        logs: {},
+        createdAt: new Date().toISOString()
+      });
+      
+      triggerSave();
+      updateHabitsUI();
+      addForm.reset();
+      document.getElementById('new-habit-color').value = '#6366f1';
+    });
+
+    prevBtn?.addEventListener('click', () => {
+      currentWeekKey = getPreviousWeekKey(currentWeekKey);
+      updateHabitsUI();
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      currentWeekKey = getNextWeekKey(currentWeekKey);
+      updateHabitsUI();
+    });
+
+    async function init() {
+      try {
+        data = await load();
+        updateHabitsUI();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    if (typeof window !== 'undefined') init();
+  </script>
+</AppLayout>

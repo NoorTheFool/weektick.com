@@ -1,0 +1,224 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import AuthGuard from '../components/AuthGuard.astro';
+import WeekSelector from '../components/WeekSelector.astro';
+import DayColumn from '../components/DayColumn.astro';
+import TaskItem from '../components/TaskItem.astro';
+---
+
+<AppLayout title="Planner - WeekTick">
+  <AuthGuard />
+  <div class="max-w-7xl mx-auto flex flex-col h-full min-h-[600px]">
+    <div class="flex items-center justify-between mb-4">
+      <h1 class="text-3xl font-bold text-[var(--text-primary)]">Planner</h1>
+      <div id="save-status" class="text-sm text-[var(--text-muted)] font-medium transition-opacity opacity-0">Saving...</div>
+    </div>
+    
+    <WeekSelector />
+    
+    <div class="grid grid-cols-1 md:grid-cols-7 gap-4 flex-1 pb-4 overflow-x-auto">
+      <DayColumn dayId="monday" dayName="Mon" />
+      <DayColumn dayId="tuesday" dayName="Tue" />
+      <DayColumn dayId="wednesday" dayName="Wed" />
+      <DayColumn dayId="thursday" dayName="Thu" />
+      <DayColumn dayId="friday" dayName="Fri" />
+      <DayColumn dayId="saturday" dayName="Sat" />
+      <DayColumn dayId="sunday" dayName="Sun" />
+    </div>
+  </div>
+  
+  <TaskItem />
+
+  <script>
+    import { v4 as uuidv4 } from 'uuid';
+    import { load, save, getCachedData } from '../lib/storage';
+    import { getCurrentWeekKey, getWeekDays, formatDate, getWeekRange, getPreviousWeekKey, getNextWeekKey } from '../lib/week-utils';
+    import type { WeekTickData } from '../lib/data-model';
+
+    let currentWeekKey = getCurrentWeekKey();
+    let data: WeekTickData | null = getCachedData();
+
+    const saveStatus = document.getElementById('save-status');
+    const prevBtn = document.getElementById('prev-week-btn');
+    const nextBtn = document.getElementById('next-week-btn');
+    const weekLabel = document.getElementById('current-week-label');
+    const weekRange = document.getElementById('current-week-range');
+    const taskTemplate = document.getElementById('task-item-template') as HTMLTemplateElement | null;
+
+    function showSaving() {
+      if (saveStatus) {
+        saveStatus.textContent = 'Saving...';
+        saveStatus.classList.remove('opacity-0');
+        saveStatus.classList.add('opacity-100');
+      }
+    }
+
+    function showSaved() {
+      if (saveStatus) {
+        saveStatus.textContent = 'Saved ✓';
+        setTimeout(() => {
+          saveStatus.classList.add('opacity-0');
+          saveStatus.classList.remove('opacity-100');
+        }, 2000);
+      }
+    }
+
+    async function triggerSave() {
+      if (!data) return;
+      showSaving();
+      try {
+        await save(data);
+        showSaved();
+      } catch (err) {
+        console.error('Save failed', err);
+        if (saveStatus) saveStatus.textContent = 'Save failed!';
+      }
+    }
+
+    function updateWeekUI() {
+      if (!data) return;
+      
+      const days = getWeekDays(currentWeekKey);
+      if (weekLabel) weekLabel.textContent = `Week ${currentWeekKey.split('-W')[1]}`;
+      if (weekRange) weekRange.textContent = getWeekRange(currentWeekKey);
+
+      if (!data.weeks[currentWeekKey]) {
+        data.weeks[currentWeekKey] = {
+          weekKey: currentWeekKey,
+          focus: '', reward: '', affirmation: '',
+          days: {
+            monday: { tasks: [] }, tuesday: { tasks: [] }, wednesday: { tasks: [] },
+            thursday: { tasks: [] }, friday: { tasks: [] }, saturday: { tasks: [] }, sunday: { tasks: [] }
+          }
+        };
+      }
+
+      const weekData = data.weeks[currentWeekKey];
+      const dayKeys = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'] as const;
+      
+      document.querySelectorAll('.day-column').forEach((col, idx) => {
+        const dayId = col.getAttribute('data-day') as keyof typeof weekData.days | null;
+        if (!dayId) return;
+        const dateSpan = col.querySelector('.day-date');
+        const tasksContainer = col.querySelector('.tasks-container');
+        const donutText = col.querySelector('.donut-text');
+        const donutProgress = col.querySelector('.donut-progress') as HTMLElement | null;
+        
+        if (dateSpan) dateSpan.textContent = formatDate(days[idx]);
+        if (tasksContainer) {
+          tasksContainer.innerHTML = '';
+          const tasks = weekData.days[dayId]?.tasks || [];
+          let doneCount = 0;
+          
+          tasks.forEach(task => {
+            if (task.done) doneCount++;
+            renderTask(tasksContainer, dayId, task);
+          });
+          
+          const percent = tasks.length ? (doneCount / tasks.length) * 100 : 0;
+          if (donutText) donutText.textContent = `${Math.round(percent)}%`;
+          if (donutProgress) {
+            const offset = 131.95 - (percent / 100) * 131.95;
+            donutProgress.style.strokeDashoffset = offset.toString();
+          }
+        }
+      });
+    }
+
+    function renderTask(container: Element, dayId: string, task: any) {
+      if (!taskTemplate) return;
+      const clone = taskTemplate.content.cloneNode(true) as DocumentFragment;
+      const taskDiv = clone.querySelector('.task-item');
+      const checkbox = clone.querySelector('.task-checkbox') as HTMLInputElement;
+      const textInput = clone.querySelector('.task-text') as HTMLInputElement;
+      const deleteBtn = clone.querySelector('.task-delete-btn');
+      
+      if (!taskDiv || !checkbox || !textInput || !deleteBtn) return;
+
+      checkbox.checked = task.done;
+      textInput.value = task.text;
+      
+      if (task.done) {
+        textInput.classList.add('line-through', 'text-[var(--text-muted)]');
+      }
+      
+      checkbox.addEventListener('change', (e) => {
+        const target = e.target as HTMLInputElement;
+        task.done = target.checked;
+        if (task.done) {
+          textInput.classList.add('line-through', 'text-[var(--text-muted)]');
+        } else {
+          textInput.classList.remove('line-through', 'text-[var(--text-muted)]');
+        }
+        triggerSave();
+        updateWeekUI(); 
+      });
+      
+      textInput.addEventListener('input', (e) => {
+        const target = e.target as HTMLInputElement;
+        task.text = target.value;
+        triggerSave();
+      });
+      
+      deleteBtn.addEventListener('click', () => {
+        if (!data) return;
+        const tasks = (data.weeks[currentWeekKey] as any).days[dayId].tasks;
+        const idx = tasks.findIndex((t: any) => t.id === task.id);
+        if (idx !== -1) {
+          tasks.splice(idx, 1);
+          triggerSave();
+          updateWeekUI();
+        }
+      });
+      
+      container.appendChild(taskDiv);
+    }
+
+    document.querySelectorAll('.add-task-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        if (!data) return;
+        const target = e.target as HTMLElement;
+        const col = target.closest('.day-column');
+        if (!col) return;
+        const dayId = col.getAttribute('data-day');
+        if (!dayId) return;
+
+        const tasks = (data.weeks[currentWeekKey] as any).days[dayId].tasks;
+        const newTask = { id: uuidv4(), text: '', done: false, createdAt: new Date().toISOString() };
+        tasks.push(newTask);
+        triggerSave();
+        updateWeekUI();
+        
+        setTimeout(() => {
+          const inputs = col.querySelectorAll('.task-text');
+          if (inputs.length > 0) {
+            (inputs[inputs.length - 1] as HTMLElement).focus();
+          }
+        }, 10);
+      });
+    });
+
+    prevBtn?.addEventListener('click', () => {
+      currentWeekKey = getPreviousWeekKey(currentWeekKey);
+      updateWeekUI();
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      currentWeekKey = getNextWeekKey(currentWeekKey);
+      updateWeekUI();
+    });
+
+    async function init() {
+      try {
+        data = await load();
+        updateWeekUI();
+      } catch (err) {
+        console.error('Failed to load data', err);
+      }
+    }
+    
+    if (typeof window !== 'undefined') {
+      init();
+    }
+  </script>
+</AppLayout>

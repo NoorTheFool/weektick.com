@@ -1,0 +1,15 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/Header.astro';
+
+const { title } = Astro.props;
+---
+
+<BaseLayout title={title}>
+  <div class="flex flex-col h-screen overflow-hidden bg-[var(--bg-secondary)] text-[var(--text-primary)]">
+    <Header />
+    <main class="flex-1 overflow-y-auto overflow-x-hidden p-4 md:p-6 lg:p-8">
+      <slot />
+    </main>
+  </div>
+</BaseLayout>

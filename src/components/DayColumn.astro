@@ -1,0 +1,45 @@
+---
+import DonutChart from './DonutChart.astro';
+
+export interface Props {
+  dayId: string;
+  dayName: string;
+}
+const { dayId, dayName } = Astro.props;
+---
+<div class="day-column flex flex-col bg-[var(--bg-secondary)] rounded border border-[var(--border)] overflow-hidden w-[220px]" data-day={dayId}>
+  <div class="p-3 border-b border-[var(--border)] bg-[var(--bg-secondary)] text-center flex flex-col items-center">
+    <h3 class="font-bold text-[var(--text-primary)] text-sm">{dayName}</h3>
+    <span class="day-date text-[var(--text-secondary)] text-xs min-h-[1rem]"></span>
+    <div class="mt-4 relative donut-container w-[80px] h-[80px]">
+      <svg width="80" height="80" class="transform -rotate-90 donut-svg">
+        <circle cx="40" cy="40" r="32" stroke="var(--bg-card)" stroke-width="12" fill="none" />
+        <circle cx="40" cy="40" r="32" stroke="var(--accent)" stroke-width="12" fill="none" stroke-dasharray="201" stroke-dashoffset="201" stroke-linecap="round" class="donut-progress transition-all duration-500 ease-out" />
+      </svg>
+      <div class="absolute inset-0 flex items-center justify-center font-bold text-[var(--text-primary)] text-sm donut-text">0%</div>
+    </div>
+  </div>
+  
+  <div class="text-[10px] font-bold text-center py-1 bg-[var(--bg-secondary)] border-b border-[var(--border)] uppercase">Tasks</div>
+  
+  <div class="tasks-container flex-1 overflow-y-auto overflow-x-hidden p-1 bg-[var(--bg-card)] min-h-[250px] space-y-[2px]">
+    <!-- Tasks injected by JS -->
+  </div>
+  
+  <div class="p-1 border-t border-[var(--border)] bg-[var(--bg-card)]">
+    <button class="add-task-btn w-full py-1 text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] text-left pl-2">
+      + New task
+    </button>
+  </div>
+  
+  <div class="grid grid-cols-2 gap-px bg-[var(--border)] border-t border-[var(--border)] text-xs">
+    <div class="bg-[var(--bg-card)] p-2 flex flex-col justify-between">
+      <div class="flex justify-between items-center text-[10px] font-bold"><span>Done</span> <span class="text-[var(--success)]">🏆</span></div>
+      <div class="font-bold text-xl text-center day-done-count">0</div>
+    </div>
+    <div class="bg-[var(--bg-card)] p-2 flex flex-col justify-between">
+      <div class="flex justify-between items-center text-[10px] font-bold"><span>Left</span> <div class="w-3 h-3 bg-[var(--accent)]"></div></div>
+      <div class="font-bold text-xl text-center day-left-count">0</div>
+    </div>
+  </div>
+</div>

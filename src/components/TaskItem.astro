@@ -1,0 +1,14 @@
+---
+// This component renders a template that client-side JS can clone
+---
+<template id="task-item-template">
+  <div class="task-item flex items-center gap-2 group p-2 hover:bg-[var(--bg-hover)] rounded-md transition-colors border border-transparent hover:border-[var(--border)]">
+    <input type="checkbox" class="task-checkbox w-5 h-5 rounded border-[var(--border)] text-[var(--accent)] focus:ring-[var(--accent)] bg-[var(--bg-primary)] cursor-pointer" />
+    <input type="text" class="task-text flex-1 min-w-0 bg-transparent border-none focus:outline-none focus:ring-0 text-xs text-ellipsis overflow-hidden text-[var(--text-primary)] px-1" placeholder="Task description..." />
+    <button class="task-delete-btn opacity-0 group-hover:opacity-100 p-1 text-[var(--text-muted)] hover:text-[var(--danger)] transition-all">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+</template>

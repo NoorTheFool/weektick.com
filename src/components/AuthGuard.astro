@@ -1,0 +1,9 @@
+---
+// No frontmatter needed — pure client-side check
+---
+<script>
+  import { isSignedIn } from '../lib/google-auth';
+  if (!isSignedIn()) {
+    window.location.href = '/login';
+  }
+</script>
