@@ -1,13 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { CalendarDays, CheckSquare, Clock } from 'lucide-astro';
+import GradientBackground from '../components/GradientBackground';
 ---
 
 <BaseLayout title="WeekTick - Plan your week">
-  <div class="min-h-screen bg-gradient-to-br from-[var(--bg-primary)] to-[var(--accent-light)] dark:to-[var(--bg-secondary)] text-[var(--text-primary)] flex flex-col items-center justify-center p-6 relative overflow-hidden">
-    <div class="absolute top-0 w-full h-full bg-[radial-gradient(ellipse_at_top_right,_var(--accent-light),_transparent_50%)] opacity-50 dark:opacity-10 pointer-events-none"></div>
+  <div class="min-h-screen bg-[var(--bg-primary)]/40 dark:bg-[var(--bg-secondary)]/40 text-[var(--text-primary)] flex flex-col items-center justify-center p-6 relative overflow-hidden transition-colors duration-500">
+    <GradientBackground client:load />
+    <div class="absolute top-0 w-full h-full bg-[radial-gradient(ellipse_at_top_right,_var(--accent-light),_transparent_50%)] opacity-30 dark:opacity-10 pointer-events-none mix-blend-overlay"></div>
     
-    <div class="max-w-4xl w-full flex flex-col items-center text-center z-10">
+    <div class="max-w-4xl w-full flex flex-col items-center text-center z-10 pt-12 pb-24">
       <h1 class="text-6xl font-extrabold mb-4 tracking-tight">WeekTick <span class="text-[var(--accent)]">✓</span></h1>
       <p class="text-2xl text-[var(--text-secondary)] mb-12">Tick off your week. Build habits that last.</p>
       
@@ -15,19 +17,18 @@ import { CalendarDays, CheckSquare, Clock } from 'lucide-astro';
         Sign in with Google — It's Free
       </a>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-24 w-full">
-        <div class="bg-[var(--bg-card)] p-8 rounded-2xl shadow-[var(--shadow)] border border-[var(--border)]">
-          <CalendarDays class="w-12 h-12 text-[var(--accent)] mb-4 mx-auto" />
+        <div class="bg-white/40 dark:bg-black/20 backdrop-blur-xl p-8 rounded-2xl shadow-xl border border-white/40 dark:border-white/10 hover:-translate-y-2 hover:bg-white/60 dark:hover:bg-black/40 transition-all duration-300">
+          <CalendarDays class="w-12 h-12 text-[var(--accent)] mb-4 mx-auto drop-shadow-md" />
           <h3 class="text-xl font-bold mb-2">Weekly Planner</h3>
           <p class="text-[var(--text-secondary)]">Plan your days with focus goals and daily task lists.</p>
         </div>
-        <div class="bg-[var(--bg-card)] p-8 rounded-2xl shadow-[var(--shadow)] border border-[var(--border)]">
-          <CheckSquare class="w-12 h-12 text-[var(--accent)] mb-4 mx-auto" />
+        <div class="bg-white/40 dark:bg-black/20 backdrop-blur-xl p-8 rounded-2xl shadow-xl border border-white/40 dark:border-white/10 hover:-translate-y-2 hover:bg-white/60 dark:hover:bg-black/40 transition-all duration-300">
+          <CheckSquare class="w-12 h-12 text-[var(--accent)] mb-4 mx-auto drop-shadow-md" />
           <h3 class="text-xl font-bold mb-2">Habit Tracker</h3>
           <p class="text-[var(--text-secondary)]">Build consistency with a visual weekly habit matrix.</p>
         </div>
-        <div class="bg-[var(--bg-card)] p-8 rounded-2xl shadow-[var(--shadow)] border border-[var(--border)]">
-          <Clock class="w-12 h-12 text-[var(--accent)] mb-4 mx-auto" />
+        <div class="bg-white/40 dark:bg-black/20 backdrop-blur-xl p-8 rounded-2xl shadow-xl border border-white/40 dark:border-white/10 hover:-translate-y-2 hover:bg-white/60 dark:hover:bg-black/40 transition-all duration-300">
+          <Clock class="w-12 h-12 text-[var(--accent)] mb-4 mx-auto drop-shadow-md" />
           <h3 class="text-xl font-bold mb-2">Lifetime History</h3>
           <p class="text-[var(--text-secondary)]">Look back at your past achievements and progress.</p>
         </div>
