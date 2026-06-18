@@ -22,47 +22,56 @@ import TaskItem from '../components/TaskItem.astro';
       <!-- Focus Block -->
       <div class="xl:col-span-3 space-y-4 flex flex-col">
         <!-- Start of week -->
-        <div class="bg-[var(--bg-secondary)] rounded p-4 border border-[var(--border)] text-center flex-1 flex flex-col justify-center">
-           <h3 class="font-bold text-[var(--text-primary)]">Start of the week 🚀</h3>
-           <p id="dash-week-range" class="text-sm mt-1 text-[var(--text-secondary)]"></p>
+        <div class="bg-[var(--accent)] text-[var(--accent-fg)] rounded p-4 border border-[var(--border)] text-center flex-1 flex flex-col justify-center transition-colors">
+           <h3 class="font-bold">Start of the week 🚀</h3>
+           <p id="dash-week-range" class="text-sm mt-1 opacity-90"></p>
         </div>
         <!-- Focus -->
-        <div class="bg-[var(--bg-secondary)] rounded p-4 border border-[var(--border)] flex-1">
-          <h3 class="font-bold text-center mb-2">Weekly focus 🎯</h3>
-          <input id="dash-focus" type="text" class="w-full text-center bg-[var(--bg-card)] border border-[var(--border)] rounded px-2 py-1 text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]" placeholder="Your focus" />
+        <div class="bg-[var(--bg-secondary)] rounded border border-[var(--border)] flex-1 flex flex-col overflow-hidden">
+          <h3 class="font-bold text-center bg-[var(--accent)] text-[var(--accent-fg)] py-2 transition-colors">Weekly focus 🎯</h3>
+          <div class="p-4 flex-1 flex items-center">
+            <input id="dash-focus" type="text" class="w-full text-center bg-[var(--bg-card)] border border-[var(--border)] rounded px-2 py-1 text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]" placeholder="Your focus" />
+          </div>
         </div>
         <!-- Reward -->
-        <div class="bg-[var(--bg-secondary)] rounded p-4 border border-[var(--border)] flex-1">
-          <h3 class="font-bold text-center mb-2">Reward 🏆</h3>
-          <input id="dash-reward" type="text" class="w-full text-center bg-[var(--bg-card)] border border-[var(--border)] rounded px-2 py-1 text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]" placeholder="Reward yourself" />
+        <div class="bg-[var(--bg-secondary)] rounded border border-[var(--border)] flex-1 flex flex-col overflow-hidden">
+          <h3 class="font-bold text-center bg-[var(--accent)] text-[var(--accent-fg)] py-2 transition-colors">Reward 🏆</h3>
+          <div class="p-4 flex-1 flex items-center">
+            <input id="dash-reward" type="text" class="w-full text-center bg-[var(--bg-card)] border border-[var(--border)] rounded px-2 py-1 text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]" placeholder="Reward yourself" />
+          </div>
         </div>
         <!-- Affirmation -->
-        <div class="bg-[var(--bg-secondary)] rounded p-4 border border-[var(--border)] flex-1">
-          <h3 class="font-bold text-center mb-2">Affirmation 🧠</h3>
-          <input id="dash-affirmation" type="text" class="w-full text-center bg-[var(--bg-card)] border border-[var(--border)] rounded px-2 py-1 text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]" placeholder="You got this." />
+        <div class="bg-[var(--bg-secondary)] rounded border border-[var(--border)] flex-1 flex flex-col overflow-hidden">
+          <h3 class="font-bold text-center bg-[var(--accent)] text-[var(--accent-fg)] py-2 transition-colors">Affirmation 🧠</h3>
+          <div class="p-4 flex-1 flex items-center">
+            <input id="dash-affirmation" type="text" class="w-full text-center bg-[var(--bg-card)] border border-[var(--border)] rounded px-2 py-1 text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]" placeholder="You got this." />
+          </div>
         </div>
       </div>
 
       <!-- Overall Progress -->
-      <div class="xl:col-span-3 bg-[var(--bg-secondary)] rounded p-4 border border-[var(--border)] flex flex-col items-center justify-center min-h-[300px]">
-         <h3 class="font-bold mb-6 text-center text-[var(--text-primary)]">Overall Progress</h3>
-         <div class="relative w-[180px] h-[180px]">
-           <svg width="180" height="180" class="transform -rotate-90">
-             <circle cx="90" cy="90" r="75" stroke="var(--bg-card)" stroke-width="18" fill="none" />
-             <circle id="dash-donut-progress" cx="90" cy="90" r="75" stroke="var(--accent)" stroke-width="18" fill="none" stroke-dasharray="471.2" stroke-dashoffset="471.2" stroke-linecap="round" class="transition-all duration-1000 ease-out" />
-           </svg>
-           <div class="absolute inset-0 flex flex-col items-center justify-center text-[var(--text-primary)]">
-             <span id="dash-donut-text" class="text-4xl font-bold">0%</span>
+      <div class="xl:col-span-3 bg-[var(--bg-secondary)] rounded border border-[var(--border)] flex flex-col min-h-[300px] overflow-hidden">
+         <h3 class="font-bold text-center bg-[var(--accent)] text-[var(--accent-fg)] py-2 transition-colors">Overall Progress</h3>
+         <div class="flex-1 flex flex-col items-center justify-center p-4">
+           <div class="relative w-[180px] h-[180px]">
+             <svg width="180" height="180" class="transform -rotate-90">
+               <circle cx="90" cy="90" r="75" stroke="var(--bg-card)" stroke-width="18" fill="none" />
+               <circle id="dash-donut-progress" cx="90" cy="90" r="75" stroke="var(--accent)" stroke-width="18" fill="none" stroke-dasharray="471.2" stroke-dashoffset="471.2" stroke-linecap="round" class="transition-all duration-1000 ease-out" />
+             </svg>
+             <div class="absolute inset-0 flex flex-col items-center justify-center text-[var(--text-primary)]">
+               <span id="dash-donut-text" class="text-4xl font-bold">0%</span>
+             </div>
            </div>
+           <p id="dash-donut-subtext" class="text-sm font-bold mt-4 text-[var(--text-secondary)]">0 / 0 completed</p>
          </div>
-         <p id="dash-donut-subtext" class="text-sm font-bold mt-4 text-[var(--text-secondary)]">0 / 0 completed</p>
       </div>
 
       <!-- Habit Tracker -->
-      <div class="xl:col-span-6 bg-[var(--bg-secondary)] rounded p-4 border border-[var(--border)] flex flex-col overflow-x-auto min-h-[300px]">
-        <h3 class="font-bold text-center w-full mb-4 text-[var(--text-primary)]">Habit tracker</h3>
+      <div class="xl:col-span-6 bg-[var(--bg-secondary)] rounded border border-[var(--border)] flex flex-col min-h-[300px] overflow-x-auto overflow-y-hidden">
+        <h3 class="font-bold text-center bg-[var(--accent)] text-[var(--accent-fg)] py-2 transition-colors w-full min-w-[500px]">Habit tracker</h3>
         
-        <div class="grid grid-cols-[140px_repeat(7,28px)_1fr] gap-2 text-[10px] font-bold text-center uppercase min-w-[500px] mb-2 border-b border-[var(--border)] pb-2">
+        <div class="p-4 flex-1 flex flex-col min-w-[500px]">
+          <div class="grid grid-cols-[140px_repeat(7,28px)_1fr] gap-2 text-[10px] font-bold text-center uppercase mb-2 border-b border-[var(--border)] pb-2 text-[var(--text-primary)]">
            <div class="text-left pl-2">Habit</div>
            <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
            <div>Progress</div>
@@ -71,24 +80,26 @@ import TaskItem from '../components/TaskItem.astro';
         <div id="habits-list" class="space-y-[2px] min-w-[500px] flex-1 overflow-y-auto pr-2">
           <div class="text-center text-sm text-[var(--text-muted)] py-4">Loading...</div>
         </div>
-        
-        <div class="mt-4 min-w-[500px] border-t border-[var(--border)] pt-4">
-          <form id="add-habit-form" class="flex items-center gap-2 text-xs">
-            <input type="text" id="new-habit-name" required placeholder="New habit..." class="w-[140px] bg-[var(--bg-card)] border border-[var(--border)] rounded px-2 py-1 outline-none text-[var(--text-primary)] focus:border-[var(--accent)]" />
-            <select id="new-habit-emoji" class="bg-[var(--bg-card)] border border-[var(--border)] rounded px-1 py-1 text-[var(--text-primary)]">
-              <option value="💧">💧</option>
-              <option value="📚">📚</option>
-              <option value="🏃">🏃</option>
-              <option value="🧘">🧘</option>
-              <option value="✨">✨</option>
-              <option value="💊">💊</option>
-              <option value="🚭">🚭</option>
-              <option value="💸">💸</option>
-              <option value="🌅">🌅</option>
-            </select>
-            <input type="color" id="new-habit-color" value="#f472b6" class="w-6 h-6 p-0 border-0 rounded cursor-pointer" />
-            <button type="submit" class="bg-[var(--accent)] text-white px-3 py-1 rounded font-bold hover:opacity-80 transition-opacity">+ Add</button>
-          </form>
+          </div>
+          
+          <div class="mt-4 border-t border-[var(--border)] pt-4">
+            <form id="add-habit-form" class="flex items-center gap-2 text-xs">
+              <input type="text" id="new-habit-name" required placeholder="New habit..." class="w-[140px] bg-[var(--bg-card)] border border-[var(--border)] rounded px-2 py-1 outline-none text-[var(--text-primary)] focus:border-[var(--accent)]" />
+              <select id="new-habit-emoji" class="bg-[var(--bg-card)] border border-[var(--border)] rounded px-1 py-1 text-[var(--text-primary)]">
+                <option value="💧">💧</option>
+                <option value="📚">📚</option>
+                <option value="🏃">🏃</option>
+                <option value="🧘">🧘</option>
+                <option value="✨">✨</option>
+                <option value="💊">💊</option>
+                <option value="🚭">🚭</option>
+                <option value="💸">💸</option>
+                <option value="🌅">🌅</option>
+              </select>
+              <input type="color" id="new-habit-color" value="#f472b6" class="w-6 h-6 p-0 border-0 rounded cursor-pointer" />
+              <button type="submit" class="bg-[var(--accent)] text-white px-3 py-1 rounded font-bold hover:opacity-80 transition-opacity">+ Add</button>
+            </form>
+          </div>
         </div>
       </div>
     </div>

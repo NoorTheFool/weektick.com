@@ -36,6 +36,7 @@ export interface Habit {
 
 export interface UserSettings {
   theme: 'light' | 'dark' | 'system';
+  colorScheme: 'default' | 'monochrome' | 'green';
   accentColor: string;    // hex
   fontSize: 'sm' | 'md' | 'lg';
   weekStartsOn: 0 | 1;   // 0 = Sunday, 1 = Monday
@@ -53,7 +54,8 @@ export const DEFAULT_DATA: WeekTickData = {
   version: '1.0',
   settings: {
     theme: 'system',
-    accentColor: '#6366f1',
+    colorScheme: 'default',
+    accentColor: '#4f46e5',
     fontSize: 'md',
     weekStartsOn: 1,
     displayName: '',

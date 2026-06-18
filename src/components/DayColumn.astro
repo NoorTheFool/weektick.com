@@ -8,10 +8,12 @@ export interface Props {
 const { dayId, dayName } = Astro.props;
 ---
 <div class="day-column flex flex-col bg-[var(--bg-secondary)] rounded border border-[var(--border)] overflow-hidden w-[220px]" data-day={dayId}>
-  <div class="p-3 border-b border-[var(--border)] bg-[var(--bg-secondary)] text-center flex flex-col items-center">
-    <h3 class="font-bold text-[var(--text-primary)] text-sm">{dayName}</h3>
-    <span class="day-date text-[var(--text-secondary)] text-xs min-h-[1rem]"></span>
-    <div class="mt-4 relative donut-container w-[80px] h-[80px]">
+  <div class="py-2 border-b border-[var(--border)] bg-[var(--accent)] text-[var(--accent-fg)] text-center flex flex-col items-center transition-colors">
+    <h3 class="font-bold text-sm">{dayName}</h3>
+    <span class="day-date opacity-90 text-xs min-h-[1rem]"></span>
+  </div>
+  <div class="py-4 bg-[var(--bg-secondary)] flex justify-center items-center">
+    <div class="relative donut-container w-[80px] h-[80px]">
       <svg width="80" height="80" class="transform -rotate-90 donut-svg">
         <circle cx="40" cy="40" r="32" stroke="var(--bg-card)" stroke-width="12" fill="none" />
         <circle cx="40" cy="40" r="32" stroke="var(--accent)" stroke-width="12" fill="none" stroke-dasharray="201" stroke-dashoffset="201" stroke-linecap="round" class="donut-progress transition-all duration-500 ease-out" />
@@ -20,7 +22,7 @@ const { dayId, dayName } = Astro.props;
     </div>
   </div>
   
-  <div class="text-[10px] font-bold text-center py-1 bg-[var(--bg-secondary)] border-b border-[var(--border)] uppercase">Tasks</div>
+  <div class="text-[10px] font-bold text-center py-1 bg-[var(--accent)] text-[var(--accent-fg)] border-b border-[var(--border)] uppercase transition-colors">Tasks</div>
   
   <div class="tasks-container flex-1 overflow-y-auto overflow-x-hidden p-1 bg-[var(--bg-card)] min-h-[250px] space-y-[2px]">
     <!-- Tasks injected by JS -->

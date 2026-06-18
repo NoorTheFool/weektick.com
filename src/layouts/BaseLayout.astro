@@ -18,6 +18,10 @@ const { title = 'WeekTick' } = Astro.props;
         if (saved === 'dark' || (!saved && prefersDark)) {
           document.documentElement.classList.add('dark');
         }
+        const savedScheme = localStorage.getItem('weektick_color_scheme');
+        if (savedScheme && savedScheme !== 'default') {
+          document.documentElement.setAttribute('data-theme', savedScheme);
+        }
       })();
     </script>
   </head>
