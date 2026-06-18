@@ -1,93 +1,183 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #fafafa;
-  --bg-secondary: #ffffff;
-  --bg-card: #ffffff;
-  --bg-hover: #f4f4f5;
-  --border: #e4e4e7;
-  --text-primary: #09090b;
-  --text-secondary: #52525b;
-  --text-muted: #a1a1aa;
-  --accent: #2563eb;
-  --accent-light: #eff6ff;
-  --accent-hover: #1d4ed8;
+  /* Light Theme */
+  --bg-primary: #F7F6F3;
+  --bg-secondary: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-secondary-surface: #EDEDEA;
+  --bg-hover: #EAF2ED;
+  --border: #E2E0DB;
+  --text-primary: #1A1A1A;
+  --text-secondary: #6B6966;
+  --text-muted: #A8A5A0;
+  --accent: #4A7C59;
+  --accent-light: #EAF2ED;
+  --accent-tint: #EAF2ED;
+  --accent-hover: #3A6347;
+  --accent-shade: #3A6347;
+  --accent-mid: #D2E0D7;
   --accent-fg: #ffffff;
-  --bg-header: var(--bg-hover);
-  --text-header: var(--text-primary);
+  --bg-header: #4A7C59;
+  --text-header: #ffffff;
   --success: #16a34a;
   --danger: #dc2626;
   --shadow: 0 4px 20px -2px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
   --radius: 8px;
   --radius-sm: 4px;
-  --track-bg: #e4e4e7;
-  --checkbox-accent: transparent;
-  --checkbox-border: #52525b;
-  --checkbox-checkmark: #52525b;
+  --track-bg: var(--accent-mid);
+  --checkbox-accent: #4A7C59;
+  --checkbox-border: #4A7C59;
+  --checkbox-checkmark: #ffffff;
+  --bg-completed: transparent;
+  --bg-day-footer: var(--bg-card);
+  --text-new-task: var(--accent-shade);
 }
 
 :root.dark {
-  --bg-primary: #0a0a0a;
-  --bg-secondary: #141414;
-  --bg-card: #141414;
-  --bg-hover: #262626;
-  --border: #262626;
-  --text-primary: #fafafa;
-  --text-secondary: #a1a1aa;
-  --text-muted: #52525b;
-  --accent: #3b82f6;
-  --accent-light: #172554;
-  --accent-hover: #60a5fa;
+  /* Dark Theme */
+  --bg-primary: #0F1117;
+  --bg-secondary: #1A1D27;
+  --bg-card: #1A1D27;
+  --bg-secondary-surface: #222636;
+  --bg-hover: rgba(77,142,240,0.12);
+  --border: #2A2E3F;
+  --text-primary: #E8E6E1;
+  --text-secondary: #7A7F94;
+  --text-muted: #4A4E60;
+  --accent: #4D8EF0;
+  --accent-light: rgba(77,142,240,0.12);
+  --accent-tint: rgba(77,142,240,0.12);
+  --accent-hover: #3A70CC;
+  --accent-shade: #3A70CC;
+  --accent-mid: rgba(77,142,240,0.2);
   --accent-fg: #ffffff;
-  --bg-header: var(--bg-hover);
-  --text-header: var(--text-primary);
+  --bg-header: #222636;
+  --text-header: #E8E6E1;
   --shadow: 0 4px 20px -2px rgba(0,0,0,0.5);
-  --track-bg: #262626;
-  --checkbox-accent: #3e7bff;
-  --checkbox-border: #3e7bff;
+  --track-bg: var(--accent-mid);
+  --checkbox-accent: #4D8EF0;
+  --checkbox-border: #4D8EF0;
   --checkbox-checkmark: #ffffff;
+  --bg-completed: transparent;
+  --bg-day-footer: var(--bg-card);
+  --text-new-task: var(--accent-shade);
 }
 
 :root[data-theme="forest"] {
-  --bg-primary: #FAFAFA;
-  --bg-secondary: #ffffff;
-  --bg-card: #ffffff;
-  --bg-hover: #E8F5EE;
-  --border: #C8E6D0;
-  --text-primary: #2D2D2D;
-  --text-secondary: #5A9E6F;
-  --text-muted: #888888;
-  --accent: #5A9E6F;
-  --accent-light: #A8D5B5;
-  --accent-hover: #4d875e;
+  /* Forest Theme */
+  --bg-primary: #F4F7F4;
+  --bg-secondary: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-secondary-surface: #D4E3D7;
+  --bg-hover: #E8F2EB;
+  --border: #C8DCCD;
+  --text-primary: #1C2B1E;
+  --text-secondary: #5A7A5E;
+  --text-muted: #8FAD95;
+  --accent: #3D7A55;
+  --accent-light: #E8F2EB;
+  --accent-tint: #E8F2EB;
+  --accent-hover: #2D5E3F;
+  --accent-shade: #2D5E3F;
+  --accent-mid: #B8D9C3;
   --accent-fg: #ffffff;
-  --bg-header: #5A9E6F;
-  --text-header: #ffffff;
-  --track-bg: #C8E6D0;
-  --checkbox-accent: #5A9E6F;
-  --checkbox-border: #5A9E6F;
+  --bg-header: #3D7A55;
+  --text-header: #F0F7F2;
+  --track-bg: var(--accent-mid);
+  --checkbox-accent: #3D7A55;
+  --checkbox-border: #3D7A55;
   --checkbox-checkmark: #ffffff;
+  --bg-completed: #F0F7F2;
+  --bg-day-footer: var(--bg-card);
+  --text-new-task: var(--accent-shade);
 }
 
 :root[data-theme="blossom"] {
-  --bg-primary: #FFF8F8;
-  --bg-secondary: #ffffff;
-  --bg-card: #ffffff;
-  --bg-hover: #FDE8ED;
-  --border: #F5C2CE;
-  --text-primary: #2D2D2D;
-  --text-secondary: #8B3A52;
-  --text-muted: #999999;
-  --accent: #E8829A;
-  --accent-light: #F5C2CE;
-  --accent-hover: #c76f84;
+  /* Blossom Theme */
+  --bg-primary: #FFF0F5;
+  --bg-secondary: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-secondary-surface: #FADADF;
+  --bg-hover: #FFE0EA;
+  --border: #F9C0D0;
+  --text-primary: #2B1A1E;
+  --text-secondary: #9C4D6A;
+  --text-muted: #E8A0B4;
+  --accent: #E8527A;
+  --accent-light: #FFE0EA;
+  --accent-tint: #FFE0EA;
+  --accent-hover: #C43A62;
+  --accent-shade: #C43A62;
+  --accent-mid: #F9B8CB;
   --accent-fg: #ffffff;
-  --bg-header: #F5C2CE;
-  --text-header: #8B3A52;
-  --track-bg: #F9D0D9;
-  --checkbox-accent: #E8829A;
-  --checkbox-border: #E8829A;
-  --checkbox-checkmark: #ffffff;
+  --bg-header: #E8527A;
+  --text-header: #FFFFFF;
+  --track-bg: var(--accent-mid);
+  --checkbox-accent: #E8527A;
+  --checkbox-border: #E8527A;
+  --checkbox-checkmark: #FFFFFF;
+  --bg-completed: #FFF5F8;
+  --bg-day-footer: #FFF0F5;
+  --text-new-task: #E8527A;
+}
+
+:root[data-theme="dark-forest"] {
+  /* Dark Forest Theme */
+  --bg-primary: #0A1510;
+  --bg-secondary: #122018;
+  --bg-card: #122018;
+  --bg-secondary-surface: #1A2E22;
+  --bg-hover: rgba(93, 191, 128, 0.10);
+  --border: #1F3828;
+  --text-primary: #E2EDE6;
+  --text-secondary: #7AAD8A;
+  --text-muted: #3D6B4A;
+  --accent: #5DBF80;
+  --accent-light: rgba(93, 191, 128, 0.10);
+  --accent-tint: rgba(93, 191, 128, 0.10);
+  --accent-hover: #48A669;
+  --accent-shade: #48A669;
+  --accent-mid: #1F4D30;
+  --accent-fg: #ffffff;
+  --bg-header: #1A2E22;
+  --text-header: #E2EDE6;
+  --track-bg: var(--accent-mid);
+  --checkbox-accent: #5DBF80;
+  --checkbox-border: #5DBF80;
+  --checkbox-checkmark: #0A1510;
+  --bg-completed: #0D1C13;
+  --bg-day-footer: #0A1510;
+  --text-new-task: #5DBF80;
+}
+
+:root[data-theme="dark-blossom"] {
+  /* Dark Blossom Theme */
+  --bg-primary: #160D11;
+  --bg-secondary: #21121A;
+  --bg-card: #21121A;
+  --bg-secondary-surface: #2E1A24;
+  --bg-hover: rgba(240, 110, 144, 0.10);
+  --border: #3A2030;
+  --text-primary: #F0E6EA;
+  --text-secondary: #C07A92;
+  --text-muted: #6B3348;
+  --accent: #F06E90;
+  --accent-light: rgba(240, 110, 144, 0.10);
+  --accent-tint: rgba(240, 110, 144, 0.10);
+  --accent-hover: #D4547A;
+  --accent-shade: #D4547A;
+  --accent-mid: #4D1F30;
+  --accent-fg: #ffffff;
+  --bg-header: #2E1A24;
+  --text-header: #F0E6EA;
+  --track-bg: var(--accent-mid);
+  --checkbox-accent: #F06E90;
+  --checkbox-border: #F06E90;
+  --checkbox-checkmark: #160D11;
+  --bg-completed: #1A0F15;
+  --bg-day-footer: #160D11;
+  --text-new-task: #F06E90;
 }
 
 * { box-sizing: border-box; }
@@ -95,7 +185,7 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: 'Inter', system-ui, sans-serif;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 input[type="checkbox"] {
@@ -104,7 +194,7 @@ input[type="checkbox"] {
 
 body * {
   transition-property: background-color, color, border-color, fill, stroke;
-  transition-duration: 0.3s;
+  transition-duration: 0.2s;
   transition-timing-function: ease;
 }
 

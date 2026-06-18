@@ -17,10 +17,8 @@ const { title = 'WeekTick' } = Astro.props;
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         if (saved === 'dark' || (saved === 'system' && prefersDark) || (!saved && prefersDark)) {
           document.documentElement.classList.add('dark');
-        } else if (saved === 'forest') {
-          document.documentElement.setAttribute('data-theme', 'forest');
-        } else if (saved === 'blossom') {
-          document.documentElement.setAttribute('data-theme', 'blossom');
+        } else if (saved === 'forest' || saved === 'blossom' || saved === 'dark-forest' || saved === 'dark-blossom') {
+          document.documentElement.setAttribute('data-theme', saved);
         }
       })();
     </script>

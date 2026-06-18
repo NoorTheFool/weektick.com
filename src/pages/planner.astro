@@ -140,6 +140,7 @@ import TaskItem from '../components/TaskItem.astro';
       
       if (task.done) {
         textInput.classList.add('line-through', 'text-[var(--text-muted)]');
+        taskDiv.classList.add('bg-[var(--bg-completed)]');
       }
       
       checkbox.addEventListener('change', (e) => {
@@ -147,8 +148,10 @@ import TaskItem from '../components/TaskItem.astro';
         task.done = target.checked;
         if (task.done) {
           textInput.classList.add('line-through', 'text-[var(--text-muted)]');
+          taskDiv.classList.add('bg-[var(--bg-completed)]');
         } else {
           textInput.classList.remove('line-through', 'text-[var(--text-muted)]');
+          taskDiv.classList.remove('bg-[var(--bg-completed)]');
         }
         triggerSave();
         updateWeekUI(); 

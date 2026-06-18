@@ -28,21 +28,21 @@ import TaskItem from '../components/TaskItem.astro';
         </div>
         <!-- Focus -->
         <div class="bg-[var(--bg-secondary)] rounded border border-[var(--border)] flex-1 flex flex-col overflow-hidden">
-          <h3 class="font-bold text-center bg-[var(--bg-header)] text-[var(--text-header)] py-2 transition-colors">Weekly focus 🎯</h3>
+          <h3 class="font-bold text-center bg-[var(--bg-secondary-surface)] text-[var(--text-secondary)] py-2 transition-colors">Weekly focus 🎯</h3>
           <div class="p-4 flex-1 flex items-center">
             <input id="dash-focus" type="text" class="w-full text-center bg-[var(--bg-card)] border border-[var(--border)] rounded px-2 py-1 text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]" placeholder="Your focus" />
           </div>
         </div>
         <!-- Reward -->
         <div class="bg-[var(--bg-secondary)] rounded border border-[var(--border)] flex-1 flex flex-col overflow-hidden">
-          <h3 class="font-bold text-center bg-[var(--bg-header)] text-[var(--text-header)] py-2 transition-colors">Reward 🏆</h3>
+          <h3 class="font-bold text-center bg-[var(--bg-secondary-surface)] text-[var(--text-secondary)] py-2 transition-colors">Reward 🏆</h3>
           <div class="p-4 flex-1 flex items-center">
             <input id="dash-reward" type="text" class="w-full text-center bg-[var(--bg-card)] border border-[var(--border)] rounded px-2 py-1 text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]" placeholder="Reward yourself" />
           </div>
         </div>
         <!-- Affirmation -->
         <div class="bg-[var(--bg-secondary)] rounded border border-[var(--border)] flex-1 flex flex-col overflow-hidden">
-          <h3 class="font-bold text-center bg-[var(--bg-header)] text-[var(--text-header)] py-2 transition-colors">Affirmation 🧠</h3>
+          <h3 class="font-bold text-center bg-[var(--bg-secondary-surface)] text-[var(--text-secondary)] py-2 transition-colors">Affirmation 🧠</h3>
           <div class="p-4 flex-1 flex items-center">
             <input id="dash-affirmation" type="text" class="w-full text-center bg-[var(--bg-card)] border border-[var(--border)] rounded px-2 py-1 text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]" placeholder="You got this." />
           </div>
@@ -51,7 +51,7 @@ import TaskItem from '../components/TaskItem.astro';
 
       <!-- Overall Progress -->
       <div class="xl:col-span-3 bg-[var(--bg-secondary)] rounded border border-[var(--border)] flex flex-col min-h-[300px] overflow-hidden">
-         <h3 class="font-bold text-center bg-[var(--bg-header)] text-[var(--text-header)] py-2 transition-colors">Overall Progress</h3>
+         <h3 class="font-bold text-center bg-[var(--bg-secondary-surface)] text-[var(--text-secondary)] py-2 transition-colors">Overall Progress</h3>
          <div class="flex-1 flex flex-col items-center justify-center p-4">
            <div class="relative w-[180px] h-[180px]">
              <svg width="180" height="180" class="transform -rotate-90">
@@ -68,7 +68,7 @@ import TaskItem from '../components/TaskItem.astro';
 
       <!-- Habit Tracker -->
       <div class="xl:col-span-6 bg-[var(--bg-secondary)] rounded border border-[var(--border)] flex flex-col min-h-[300px] overflow-x-auto overflow-y-hidden">
-        <h3 class="font-bold text-center bg-[var(--bg-header)] text-[var(--text-header)] py-2 transition-colors w-full min-w-[500px]">Habit tracker</h3>
+        <h3 class="font-bold text-center bg-[var(--bg-secondary-surface)] text-[var(--text-secondary)] py-2 transition-colors w-full min-w-[500px]">Habit tracker</h3>
         
         <div class="p-4 flex-1 flex flex-col min-w-[500px]">
           <div class="grid grid-cols-[140px_repeat(7,28px)_1fr] gap-2 text-[10px] font-bold text-center uppercase mb-2 border-b border-[var(--border)] pb-2 text-[var(--text-primary)]">
@@ -328,6 +328,7 @@ import TaskItem from '../components/TaskItem.astro';
         
         if (task.done) {
           input.classList.add('line-through', 'text-[var(--text-muted)]');
+          item.classList.add('bg-[var(--bg-completed)]');
         }
 
         checkbox.addEventListener('change', () => {
