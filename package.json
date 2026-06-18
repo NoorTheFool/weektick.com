@@ -10,7 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "deploy": "npx wrangler pages deploy dist"
+    "deploy": "npx wrangler pages deploy dist --branch main && node -e \"console.log('\\n=========================================\\n🚀 CHANGES ARE LIVE AT: https://weektick-com.pages.dev\\n=========================================')\""
   },
   "dependencies": {
     "@astrojs/react": "^5.0.7",

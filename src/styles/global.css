@@ -1,99 +1,93 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #f8fafc;
+  --bg-primary: #fafafa;
   --bg-secondary: #ffffff;
   --bg-card: #ffffff;
-  --bg-hover: #f1f5f9;
-  --border: #e2e8f0;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #94a3b8;
-  --accent: #4f46e5;
-  --accent-light: #c7d2fe;
-  --accent-hover: #4338ca;
+  --bg-hover: #f4f4f5;
+  --border: #e4e4e7;
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --text-muted: #a1a1aa;
+  --accent: #2563eb;
+  --accent-light: #eff6ff;
+  --accent-hover: #1d4ed8;
   --accent-fg: #ffffff;
-  --success: #22c55e;
-  --danger: #ef4444;
-  --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+  --bg-header: var(--bg-hover);
+  --text-header: var(--text-primary);
+  --success: #16a34a;
+  --danger: #dc2626;
+  --shadow: 0 4px 20px -2px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
   --radius: 8px;
   --radius-sm: 4px;
+  --track-bg: #e4e4e7;
+  --checkbox-accent: transparent;
+  --checkbox-border: #52525b;
+  --checkbox-checkmark: #52525b;
 }
 
 :root.dark {
-  --bg-primary: #0f172a;
-  --bg-secondary: #1e293b;
-  --bg-card: #1e293b;
-  --bg-hover: #334155;
-  --border: #334155;
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #64748b;
-  --accent: #6366f1;
-  --accent-light: #312e81;
-  --accent-hover: #818cf8;
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #141414;
+  --bg-card: #141414;
+  --bg-hover: #262626;
+  --border: #262626;
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-muted: #52525b;
+  --accent: #3b82f6;
+  --accent-light: #172554;
+  --accent-hover: #60a5fa;
   --accent-fg: #ffffff;
-  --shadow: 0 4px 6px -1px rgba(0,0,0,0.4);
+  --bg-header: var(--bg-hover);
+  --text-header: var(--text-primary);
+  --shadow: 0 4px 20px -2px rgba(0,0,0,0.5);
+  --track-bg: #262626;
+  --checkbox-accent: #3e7bff;
+  --checkbox-border: #3e7bff;
+  --checkbox-checkmark: #ffffff;
 }
 
-:root[data-theme="monochrome"] {
-  --bg-primary: #f3f4f6;
+:root[data-theme="forest"] {
+  --bg-primary: #FAFAFA;
   --bg-secondary: #ffffff;
   --bg-card: #ffffff;
-  --bg-hover: #e5e7eb;
-  --border: #d1d5db;
-  --text-primary: #111827;
-  --text-secondary: #4b5563;
-  --text-muted: #9ca3af;
-  --accent: #000000;
-  --accent-light: #d1d5db;
-  --accent-hover: #374151;
+  --bg-hover: #E8F5EE;
+  --border: #C8E6D0;
+  --text-primary: #2D2D2D;
+  --text-secondary: #5A9E6F;
+  --text-muted: #888888;
+  --accent: #5A9E6F;
+  --accent-light: #A8D5B5;
+  --accent-hover: #4d875e;
   --accent-fg: #ffffff;
+  --bg-header: #5A9E6F;
+  --text-header: #ffffff;
+  --track-bg: #C8E6D0;
+  --checkbox-accent: #5A9E6F;
+  --checkbox-border: #5A9E6F;
+  --checkbox-checkmark: #ffffff;
 }
 
-:root.dark[data-theme="monochrome"] {
-  --bg-primary: #111827;
-  --bg-secondary: #1f2937;
-  --bg-card: #1f2937;
-  --bg-hover: #374151;
-  --border: #374151;
-  --text-primary: #f9fafb;
-  --text-secondary: #d1d5db;
-  --text-muted: #6b7280;
-  --accent: #ffffff;
-  --accent-light: #4b5563;
-  --accent-hover: #e5e7eb;
-  --accent-fg: #000000;
-}
-
-:root[data-theme="green"] {
-  --bg-primary: #f0fdf4;
+:root[data-theme="blossom"] {
+  --bg-primary: #FFF8F8;
   --bg-secondary: #ffffff;
   --bg-card: #ffffff;
-  --bg-hover: #dcfce7;
-  --border: #bbf7d0;
-  --text-primary: #14532d;
-  --text-secondary: #166534;
-  --text-muted: #86efac;
-  --accent: #22c55e;
-  --accent-light: #bbf7d0;
-  --accent-hover: #16a34a;
+  --bg-hover: #FDE8ED;
+  --border: #F5C2CE;
+  --text-primary: #2D2D2D;
+  --text-secondary: #8B3A52;
+  --text-muted: #999999;
+  --accent: #E8829A;
+  --accent-light: #F5C2CE;
+  --accent-hover: #c76f84;
   --accent-fg: #ffffff;
-}
-
-:root.dark[data-theme="green"] {
-  --bg-primary: #052e16;
-  --bg-secondary: #14532d;
-  --bg-card: #14532d;
-  --bg-hover: #166534;
-  --border: #166534;
-  --text-primary: #f0fdf4;
-  --text-secondary: #bbf7d0;
-  --text-muted: #4ade80;
-  --accent: #22c55e;
-  --accent-light: #14532d;
-  --accent-hover: #4ade80;
-  --accent-fg: #ffffff;
+  --bg-header: #F5C2CE;
+  --text-header: #8B3A52;
+  --track-bg: #F9D0D9;
+  --checkbox-accent: #E8829A;
+  --checkbox-border: #E8829A;
+  --checkbox-checkmark: #ffffff;
 }
 
 * { box-sizing: border-box; }
@@ -101,5 +95,19 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: 'Inter', system-ui, sans-serif;
-  transition: background-color 0.2s, color 0.2s;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--checkbox-accent);
+}
+
+body * {
+  transition-property: background-color, color, border-color, fill, stroke;
+  transition-duration: 0.3s;
+  transition-timing-function: ease;
+}
+
+.transition-all {
+  transition-property: all;
 }

@@ -35,7 +35,7 @@ export interface Habit {
 }
 
 export interface UserSettings {
-  theme: 'light' | 'dark' | 'system';
+  theme: 'light' | 'dark' | 'system' | 'forest' | 'blossom';
   colorScheme: 'default' | 'monochrome' | 'green';
   accentColor: string;    // hex
   fontSize: 'sm' | 'md' | 'lg';

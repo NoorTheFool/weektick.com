@@ -15,12 +15,12 @@ const { title = 'WeekTick' } = Astro.props;
       (function() {
         const saved = localStorage.getItem('weektick_theme');
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (saved === 'dark' || (!saved && prefersDark)) {
+        if (saved === 'dark' || (saved === 'system' && prefersDark) || (!saved && prefersDark)) {
           document.documentElement.classList.add('dark');
-        }
-        const savedScheme = localStorage.getItem('weektick_color_scheme');
-        if (savedScheme && savedScheme !== 'default') {
-          document.documentElement.setAttribute('data-theme', savedScheme);
+        } else if (saved === 'forest') {
+          document.documentElement.setAttribute('data-theme', 'forest');
+        } else if (saved === 'blossom') {
+          document.documentElement.setAttribute('data-theme', 'blossom');
         }
       })();
     </script>

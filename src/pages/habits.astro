@@ -60,13 +60,13 @@ import WeekSelector from '../components/WeekSelector.astro';
         <span class="habit-name font-bold text-[var(--text-primary)] truncate"></span>
       </div>
       <!-- 7 checkboxes -->
-      <div class="flex justify-center"><input type="checkbox" data-day="0" class="habit-tick w-6 h-6 rounded cursor-pointer appearance-none checked:bg-[var(--accent)] border-2 border-[var(--border)] transition-colors" /></div>
-      <div class="flex justify-center"><input type="checkbox" data-day="1" class="habit-tick w-6 h-6 rounded cursor-pointer appearance-none checked:bg-[var(--accent)] border-2 border-[var(--border)] transition-colors" /></div>
-      <div class="flex justify-center"><input type="checkbox" data-day="2" class="habit-tick w-6 h-6 rounded cursor-pointer appearance-none checked:bg-[var(--accent)] border-2 border-[var(--border)] transition-colors" /></div>
-      <div class="flex justify-center"><input type="checkbox" data-day="3" class="habit-tick w-6 h-6 rounded cursor-pointer appearance-none checked:bg-[var(--accent)] border-2 border-[var(--border)] transition-colors" /></div>
-      <div class="flex justify-center"><input type="checkbox" data-day="4" class="habit-tick w-6 h-6 rounded cursor-pointer appearance-none checked:bg-[var(--accent)] border-2 border-[var(--border)] transition-colors" /></div>
-      <div class="flex justify-center"><input type="checkbox" data-day="5" class="habit-tick w-6 h-6 rounded cursor-pointer appearance-none checked:bg-[var(--accent)] border-2 border-[var(--border)] transition-colors" /></div>
-      <div class="flex justify-center"><input type="checkbox" data-day="6" class="habit-tick w-6 h-6 rounded cursor-pointer appearance-none checked:bg-[var(--accent)] border-2 border-[var(--border)] transition-colors" /></div>
+      <div class="flex justify-center"><input type="checkbox" data-day="0" class="habit-tick w-6 h-6 rounded cursor-pointer appearance-none checked:bg-[var(--checkbox-accent)] checked:border-[var(--checkbox-border)] border-2 border-[var(--border)] transition-colors" /></div>
+      <div class="flex justify-center"><input type="checkbox" data-day="1" class="habit-tick w-6 h-6 rounded cursor-pointer appearance-none checked:bg-[var(--checkbox-accent)] checked:border-[var(--checkbox-border)] border-2 border-[var(--border)] transition-colors" /></div>
+      <div class="flex justify-center"><input type="checkbox" data-day="2" class="habit-tick w-6 h-6 rounded cursor-pointer appearance-none checked:bg-[var(--checkbox-accent)] checked:border-[var(--checkbox-border)] border-2 border-[var(--border)] transition-colors" /></div>
+      <div class="flex justify-center"><input type="checkbox" data-day="3" class="habit-tick w-6 h-6 rounded cursor-pointer appearance-none checked:bg-[var(--checkbox-accent)] checked:border-[var(--checkbox-border)] border-2 border-[var(--border)] transition-colors" /></div>
+      <div class="flex justify-center"><input type="checkbox" data-day="4" class="habit-tick w-6 h-6 rounded cursor-pointer appearance-none checked:bg-[var(--checkbox-accent)] checked:border-[var(--checkbox-border)] border-2 border-[var(--border)] transition-colors" /></div>
+      <div class="flex justify-center"><input type="checkbox" data-day="5" class="habit-tick w-6 h-6 rounded cursor-pointer appearance-none checked:bg-[var(--checkbox-accent)] checked:border-[var(--checkbox-border)] border-2 border-[var(--border)] transition-colors" /></div>
+      <div class="flex justify-center"><input type="checkbox" data-day="6" class="habit-tick w-6 h-6 rounded cursor-pointer appearance-none checked:bg-[var(--checkbox-accent)] checked:border-[var(--checkbox-border)] border-2 border-[var(--border)] transition-colors" /></div>
       
       <div class="text-center font-bold text-[var(--text-secondary)] habit-streak bg-[var(--bg-secondary)] py-1 rounded-md">🔥 0</div>
       <div class="flex justify-center">
@@ -78,12 +78,22 @@ import WeekSelector from '../components/WeekSelector.astro';
   </template>
 
   <style>
-    /* Custom checkmark for habit ticks */
-    .habit-tick:checked {
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3E%3C/svg%3E");
-      background-size: 100% 100%;
-      background-position: center;
-      background-repeat: no-repeat;
+    .habit-tick {
+      position: relative;
+    }
+    .habit-tick:checked::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: var(--checkbox-checkmark);
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3E%3C/svg%3E");
+      -webkit-mask-size: 100% 100%;
+      -webkit-mask-position: center;
+      -webkit-mask-repeat: no-repeat;
+      mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3E%3C/svg%3E");
+      mask-size: 100% 100%;
+      mask-position: center;
+      mask-repeat: no-repeat;
     }
   </style>
 
@@ -91,14 +101,15 @@ import WeekSelector from '../components/WeekSelector.astro';
     import { v4 as uuidv4 } from 'uuid';
     import { load, save, getCachedData } from '../lib/storage';
     import { getCurrentWeekKey, getWeekDays, getWeekRange, getPreviousWeekKey, getNextWeekKey } from '../lib/week-utils';
+    import type { WeekTickData } from '../lib/data-model';
 
     let currentWeekKey = getCurrentWeekKey();
-    let data = getCachedData();
+    let data: WeekTickData | null = getCachedData();
 
     const saveStatus = document.getElementById('habits-save-status');
     const habitsList = document.getElementById('habits-list');
-    const addForm = document.getElementById('add-habit-form');
-    const template = document.getElementById('habit-row-template');
+    const addForm = document.getElementById('add-habit-form') as HTMLFormElement | null;
+    const template = document.getElementById('habit-row-template') as HTMLTemplateElement | null;
     
     const weekLabel = document.getElementById('current-week-label');
     const weekRange = document.getElementById('current-week-range');
@@ -106,6 +117,7 @@ import WeekSelector from '../components/WeekSelector.astro';
     const nextBtn = document.getElementById('next-week-btn');
 
     function triggerSave() {
+      if (!data) return;
       if (saveStatus) {
         saveStatus.textContent = 'Saving...';
         saveStatus.classList.remove('opacity-0');
@@ -119,7 +131,7 @@ import WeekSelector from '../components/WeekSelector.astro';
       });
     }
 
-    function calculateStreak(habit) {
+    function calculateStreak(habit: any) {
       let streak = 0;
       let d = new Date();
       d.setHours(0,0,0,0);
@@ -153,44 +165,48 @@ import WeekSelector from '../components/WeekSelector.astro';
       const days = getWeekDays(currentWeekKey);
       const dateStrings = days.map(d => d.toISOString().split('T')[0]);
 
-      data.habits.forEach((habit, hIndex) => {
-        const clone = template.content.cloneNode(true);
-        const row = clone.querySelector('.habit-row');
+      data.habits.forEach((habit: any, hIndex: number) => {
+        const clone = template.content.cloneNode(true) as DocumentFragment;
+        const row = clone.querySelector('.habit-row') as HTMLElement;
+        if (!row) return;
         
-        row.querySelector('.habit-emoji').textContent = habit.emoji;
-        row.querySelector('.habit-name').textContent = habit.name;
+        (row.querySelector('.habit-emoji') as HTMLElement).textContent = habit.emoji;
+        (row.querySelector('.habit-name') as HTMLElement).textContent = habit.name;
         
         const streak = calculateStreak(habit);
-        row.querySelector('.habit-streak').textContent = `🔥 ${streak}`;
+        (row.querySelector('.habit-streak') as HTMLElement).textContent = `🔥 ${streak}`;
         
         const ticks = row.querySelectorAll('.habit-tick');
         ticks.forEach(tick => {
-          const dayIndex = parseInt(tick.getAttribute('data-day'));
+          const t = tick as HTMLInputElement;
+          const dayIndex = parseInt(t.getAttribute('data-day') || '0');
           const dateStr = dateStrings[dayIndex];
           
           if (habit.logs[dateStr]) {
-            tick.checked = true;
-            tick.style.backgroundColor = habit.color;
-            tick.style.borderColor = habit.color;
+            t.checked = true;
+            t.style.backgroundColor = habit.color;
+            t.style.borderColor = habit.color;
           }
 
-          tick.addEventListener('change', (e) => {
-            if (e.target.checked) {
+          t.addEventListener('change', (e: Event) => {
+            const target = e.target as HTMLInputElement;
+            if (target.checked) {
               habit.logs[dateStr] = true;
-              e.target.style.backgroundColor = habit.color;
-              e.target.style.borderColor = habit.color;
+              target.style.backgroundColor = habit.color;
+              target.style.borderColor = habit.color;
             } else {
               delete habit.logs[dateStr];
-              e.target.style.backgroundColor = '';
-              e.target.style.borderColor = '';
+              target.style.backgroundColor = '';
+              target.style.borderColor = '';
             }
             triggerSave();
-            row.querySelector('.habit-streak').textContent = `🔥 ${calculateStreak(habit)}`;
+            (row.querySelector('.habit-streak') as HTMLElement).textContent = `🔥 ${calculateStreak(habit)}`;
           });
         });
 
-        row.querySelector('.habit-delete-btn').addEventListener('click', () => {
+        row.querySelector('.habit-delete-btn')?.addEventListener('click', () => {
           if(confirm('Delete this habit permanently?')) {
+            if (!data) return;
             data.habits.splice(hIndex, 1);
             triggerSave();
             updateHabitsUI();
@@ -201,13 +217,19 @@ import WeekSelector from '../components/WeekSelector.astro';
       });
     }
 
-    addForm?.addEventListener('submit', (e) => {
+    addForm?.addEventListener('submit', (e: Event) => {
       e.preventDefault();
-      if (!data) return;
+      if (!data || !addForm) return;
       
-      const name = document.getElementById('new-habit-name').value;
-      const emoji = document.getElementById('new-habit-emoji').value;
-      const color = document.getElementById('new-habit-color').value;
+      const nameInput = document.getElementById('new-habit-name') as HTMLInputElement | null;
+      const emojiInput = document.getElementById('new-habit-emoji') as HTMLSelectElement | null;
+      const colorInput = document.getElementById('new-habit-color') as HTMLInputElement | null;
+      
+      if (!nameInput || !emojiInput || !colorInput) return;
+
+      const name = nameInput.value;
+      const emoji = emojiInput.value;
+      const color = colorInput.value;
       
       data.habits.push({
         id: uuidv4(),
@@ -219,7 +241,7 @@ import WeekSelector from '../components/WeekSelector.astro';
       triggerSave();
       updateHabitsUI();
       addForm.reset();
-      document.getElementById('new-habit-color').value = '#6366f1';
+      colorInput.value = '#6366f1';
     });
 
     prevBtn?.addEventListener('click', () => {

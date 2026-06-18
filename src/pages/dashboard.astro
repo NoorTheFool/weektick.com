@@ -20,29 +20,29 @@ import TaskItem from '../components/TaskItem.astro';
     <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
       
       <!-- Focus Block -->
-      <div class="xl:col-span-3 space-y-4 flex flex-col">
+      <div class="col-span-1 xl:col-span-3 flex flex-col gap-4">
         <!-- Start of week -->
-        <div class="bg-[var(--accent)] text-[var(--accent-fg)] rounded p-4 border border-[var(--border)] text-center flex-1 flex flex-col justify-center transition-colors">
-           <h3 class="font-bold">Start of the week 🚀</h3>
-           <p id="dash-week-range" class="text-sm mt-1 opacity-90"></p>
+        <div class="bg-[var(--bg-secondary)] rounded p-4 border border-[var(--border)] text-center flex-1 flex flex-col justify-center transition-colors">
+           <h3 class="font-bold text-[var(--text-primary)]">Start of the week 🚀</h3>
+           <p id="dash-week-range" class="text-sm mt-1 text-[var(--text-secondary)]"></p>
         </div>
         <!-- Focus -->
         <div class="bg-[var(--bg-secondary)] rounded border border-[var(--border)] flex-1 flex flex-col overflow-hidden">
-          <h3 class="font-bold text-center bg-[var(--accent)] text-[var(--accent-fg)] py-2 transition-colors">Weekly focus 🎯</h3>
+          <h3 class="font-bold text-center bg-[var(--bg-header)] text-[var(--text-header)] py-2 transition-colors">Weekly focus 🎯</h3>
           <div class="p-4 flex-1 flex items-center">
             <input id="dash-focus" type="text" class="w-full text-center bg-[var(--bg-card)] border border-[var(--border)] rounded px-2 py-1 text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]" placeholder="Your focus" />
           </div>
         </div>
         <!-- Reward -->
         <div class="bg-[var(--bg-secondary)] rounded border border-[var(--border)] flex-1 flex flex-col overflow-hidden">
-          <h3 class="font-bold text-center bg-[var(--accent)] text-[var(--accent-fg)] py-2 transition-colors">Reward 🏆</h3>
+          <h3 class="font-bold text-center bg-[var(--bg-header)] text-[var(--text-header)] py-2 transition-colors">Reward 🏆</h3>
           <div class="p-4 flex-1 flex items-center">
             <input id="dash-reward" type="text" class="w-full text-center bg-[var(--bg-card)] border border-[var(--border)] rounded px-2 py-1 text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]" placeholder="Reward yourself" />
           </div>
         </div>
         <!-- Affirmation -->
         <div class="bg-[var(--bg-secondary)] rounded border border-[var(--border)] flex-1 flex flex-col overflow-hidden">
-          <h3 class="font-bold text-center bg-[var(--accent)] text-[var(--accent-fg)] py-2 transition-colors">Affirmation 🧠</h3>
+          <h3 class="font-bold text-center bg-[var(--bg-header)] text-[var(--text-header)] py-2 transition-colors">Affirmation 🧠</h3>
           <div class="p-4 flex-1 flex items-center">
             <input id="dash-affirmation" type="text" class="w-full text-center bg-[var(--bg-card)] border border-[var(--border)] rounded px-2 py-1 text-sm outline-none focus:ring-2 focus:ring-[var(--accent)]" placeholder="You got this." />
           </div>
@@ -51,11 +51,11 @@ import TaskItem from '../components/TaskItem.astro';
 
       <!-- Overall Progress -->
       <div class="xl:col-span-3 bg-[var(--bg-secondary)] rounded border border-[var(--border)] flex flex-col min-h-[300px] overflow-hidden">
-         <h3 class="font-bold text-center bg-[var(--accent)] text-[var(--accent-fg)] py-2 transition-colors">Overall Progress</h3>
+         <h3 class="font-bold text-center bg-[var(--bg-header)] text-[var(--text-header)] py-2 transition-colors">Overall Progress</h3>
          <div class="flex-1 flex flex-col items-center justify-center p-4">
            <div class="relative w-[180px] h-[180px]">
              <svg width="180" height="180" class="transform -rotate-90">
-               <circle cx="90" cy="90" r="75" stroke="var(--bg-card)" stroke-width="18" fill="none" />
+               <circle cx="90" cy="90" r="75" stroke="var(--track-bg)" stroke-width="18" fill="none" />
                <circle id="dash-donut-progress" cx="90" cy="90" r="75" stroke="var(--accent)" stroke-width="18" fill="none" stroke-dasharray="471.2" stroke-dashoffset="471.2" stroke-linecap="round" class="transition-all duration-1000 ease-out" />
              </svg>
              <div class="absolute inset-0 flex flex-col items-center justify-center text-[var(--text-primary)]">
@@ -68,7 +68,7 @@ import TaskItem from '../components/TaskItem.astro';
 
       <!-- Habit Tracker -->
       <div class="xl:col-span-6 bg-[var(--bg-secondary)] rounded border border-[var(--border)] flex flex-col min-h-[300px] overflow-x-auto overflow-y-hidden">
-        <h3 class="font-bold text-center bg-[var(--accent)] text-[var(--accent-fg)] py-2 transition-colors w-full min-w-[500px]">Habit tracker</h3>
+        <h3 class="font-bold text-center bg-[var(--bg-header)] text-[var(--text-header)] py-2 transition-colors w-full min-w-[500px]">Habit tracker</h3>
         
         <div class="p-4 flex-1 flex flex-col min-w-[500px]">
           <div class="grid grid-cols-[140px_repeat(7,28px)_1fr] gap-2 text-[10px] font-bold text-center uppercase mb-2 border-b border-[var(--border)] pb-2 text-[var(--text-primary)]">
@@ -129,16 +129,16 @@ import TaskItem from '../components/TaskItem.astro';
         <span class="habit-emoji text-sm"></span>
         <span class="habit-name font-medium text-[var(--text-primary)] truncate text-xs"></span>
       </div>
-      <div class="flex justify-center"><input type="checkbox" data-day="0" class="habit-tick w-[18px] h-[18px] rounded cursor-pointer appearance-none checked:bg-[var(--accent)] border border-[var(--text-muted)] transition-colors" /></div>
-      <div class="flex justify-center"><input type="checkbox" data-day="1" class="habit-tick w-[18px] h-[18px] rounded cursor-pointer appearance-none checked:bg-[var(--accent)] border border-[var(--text-muted)] transition-colors" /></div>
-      <div class="flex justify-center"><input type="checkbox" data-day="2" class="habit-tick w-[18px] h-[18px] rounded cursor-pointer appearance-none checked:bg-[var(--accent)] border border-[var(--text-muted)] transition-colors" /></div>
-      <div class="flex justify-center"><input type="checkbox" data-day="3" class="habit-tick w-[18px] h-[18px] rounded cursor-pointer appearance-none checked:bg-[var(--accent)] border border-[var(--text-muted)] transition-colors" /></div>
-      <div class="flex justify-center"><input type="checkbox" data-day="4" class="habit-tick w-[18px] h-[18px] rounded cursor-pointer appearance-none checked:bg-[var(--accent)] border border-[var(--text-muted)] transition-colors" /></div>
-      <div class="flex justify-center"><input type="checkbox" data-day="5" class="habit-tick w-[18px] h-[18px] rounded cursor-pointer appearance-none checked:bg-[var(--accent)] border border-[var(--text-muted)] transition-colors" /></div>
-      <div class="flex justify-center"><input type="checkbox" data-day="6" class="habit-tick w-[18px] h-[18px] rounded cursor-pointer appearance-none checked:bg-[var(--accent)] border border-[var(--text-muted)] transition-colors" /></div>
+      <div class="flex justify-center"><input type="checkbox" data-day="0" class="habit-tick w-[18px] h-[18px] rounded cursor-pointer appearance-none checked:bg-[var(--checkbox-accent)] checked:border-[var(--checkbox-border)] border border-[var(--text-muted)] transition-colors" /></div>
+      <div class="flex justify-center"><input type="checkbox" data-day="1" class="habit-tick w-[18px] h-[18px] rounded cursor-pointer appearance-none checked:bg-[var(--checkbox-accent)] checked:border-[var(--checkbox-border)] border border-[var(--text-muted)] transition-colors" /></div>
+      <div class="flex justify-center"><input type="checkbox" data-day="2" class="habit-tick w-[18px] h-[18px] rounded cursor-pointer appearance-none checked:bg-[var(--checkbox-accent)] checked:border-[var(--checkbox-border)] border border-[var(--text-muted)] transition-colors" /></div>
+      <div class="flex justify-center"><input type="checkbox" data-day="3" class="habit-tick w-[18px] h-[18px] rounded cursor-pointer appearance-none checked:bg-[var(--checkbox-accent)] checked:border-[var(--checkbox-border)] border border-[var(--text-muted)] transition-colors" /></div>
+      <div class="flex justify-center"><input type="checkbox" data-day="4" class="habit-tick w-[18px] h-[18px] rounded cursor-pointer appearance-none checked:bg-[var(--checkbox-accent)] checked:border-[var(--checkbox-border)] border border-[var(--text-muted)] transition-colors" /></div>
+      <div class="flex justify-center"><input type="checkbox" data-day="5" class="habit-tick w-[18px] h-[18px] rounded cursor-pointer appearance-none checked:bg-[var(--checkbox-accent)] checked:border-[var(--checkbox-border)] border border-[var(--text-muted)] transition-colors" /></div>
+      <div class="flex justify-center"><input type="checkbox" data-day="6" class="habit-tick w-[18px] h-[18px] rounded cursor-pointer appearance-none checked:bg-[var(--checkbox-accent)] checked:border-[var(--checkbox-border)] border border-[var(--text-muted)] transition-colors" /></div>
       
       <div class="flex items-center gap-2 pl-2 pr-1">
-        <div class="flex-1 h-2 bg-[var(--bg-card)] border border-[var(--border)] rounded-full overflow-hidden">
+        <div class="flex-1 h-2 bg-[var(--track-bg)] border border-[var(--border)] rounded-full overflow-hidden">
           <div class="habit-bar h-full bg-[var(--accent)] transition-all" style="width: 0%"></div>
         </div>
         <div class="font-bold text-[10px] w-8 text-right text-[var(--text-primary)] habit-percent">0%</div>
@@ -147,10 +147,22 @@ import TaskItem from '../components/TaskItem.astro';
   </template>
 
   <style>
-    .habit-tick:checked {
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3E%3C/svg%3E");
-      background-size: 80% 80%; background-position: center; background-repeat: no-repeat;
-      border-color: transparent !important;
+    .habit-tick {
+      position: relative;
+    }
+    .habit-tick:checked::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: var(--checkbox-checkmark);
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3E%3C/svg%3E");
+      -webkit-mask-size: 80% 80%;
+      -webkit-mask-position: center;
+      -webkit-mask-repeat: no-repeat;
+      mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3E%3C/svg%3E");
+      mask-size: 80% 80%;
+      mask-position: center;
+      mask-repeat: no-repeat;
     }
   </style>
 
